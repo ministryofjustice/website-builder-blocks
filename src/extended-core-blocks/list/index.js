@@ -9,25 +9,25 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
-const iconRootDirectory = IconData.rootDirectory + "/";
-const iconPathSuffix = "/materialicons/24px.svg";
+const iconRootDirectory = IconData.rootDirectory;
+const iconPathSuffix = ".svg";
 const allowedIcons = [
-	"content/remove",
-	"navigation/check",
-	"action/check_circle",
-	"action/check_circle_outline",
-	"action/info",
-	"action/info_outline",
-	"navigation/chevron_right",
-	"av/play_arrow",
-	"action/help",
-	"action/help_outline",
-	"alert/error",
-	"alert/error_outline",
-	"toggle/star",
-	"action/label_important",
-	"action/label_important_outline",
-	"action/arrow_right_alt",
+	"filled/remove",
+	"filled/check",
+	"filled/check_circle",
+	"outlined/check_circle",
+	"filled/info",
+	"outlined/info",
+	"filled/help",
+	"filled/help_outline",
+	"filled/error",
+	"filled/error_outline",
+	"filled/star_rate",
+	"outlined/star_rate",
+	"filled/chevron_right",
+	"filled/play_arrow",
+	"filled/label_important",
+	"filled/arrow_right_alt",
 ];
 
 registerBlockStyle("core/list", {

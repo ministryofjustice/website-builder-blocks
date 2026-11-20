@@ -18,7 +18,7 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 	$attribute_show_button_text = $attributes["buttonShowText"] ?? true;
 	$attribute_show_button_icon = $attributes["buttonShowIcon"] ?? false;
 	$attribute_button_icon_position = $attributes["buttonIconPosition"] ?? "right";
-	$attribute_button_icon_style = $attributes["buttonIconStyle"] ?? "materialicons";
+	$attribute_button_icon_style = $attributes["buttonIconStyle"] ?? "filled";
 	$attribute_button_icon_size = $attributes["buttonIconSize"] ?? 1;
 	$frontend_icon_size = $attribute_show_button_text ? 1 : $attribute_button_icon_size;
 
@@ -50,7 +50,7 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 	$button_aria_label = $button_text_plain !== "" ? $button_text_plain : "Print this page";
 
 	$print_icon_url = plugins_url(
-		"/assets/icons/action/print/" . $attribute_button_icon_style . "/24px.svg",
+		"/build/material-icons/" . $attribute_button_icon_style . "/print.svg",
 		dirname(__DIR__, 3) . "/website-builder-blocks.php",
 	);
 

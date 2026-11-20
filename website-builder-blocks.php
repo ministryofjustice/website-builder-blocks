@@ -177,7 +177,8 @@ function wb_blocks_localize_icon_data()
 		return basename($directory);
 	}, $icon_directories);
 	$icons = [];
-	$icon_dir = plugins_url("assets/icons", __FILE__);
+	$icon_dir = plugins_url("build/material-icons/", __FILE__);
+	$old_icon_dir = plugins_url("assets/icons", __FILE__);
 	$icon_style_choices = [["Outlined", "outlined"], ["Rounded", "round"], ["Sharp", "sharp"], ["Two-tone", "twotone"]];
 
 	foreach ($categories as $category) {
@@ -212,6 +213,7 @@ function wb_blocks_localize_icon_data()
 
 	wp_localize_script("wb-blocks-editor-script", "IconData", [
 		"rootDirectory" => $icon_dir,
+		"oldRootDirectory" => $old_icon_dir,
 		"categories" => $categories,
 		"options" => $icons,
 	]);
@@ -360,6 +362,7 @@ include plugin_dir_path(__FILE__) . "src/extended-core-blocks/post-date/index.ph
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/query-pagination-numbers/index.php";
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/query-total/index.php";
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/file/index.php";
+include plugin_dir_path(__FILE__) . "src/extended-core-blocks/icon/index.php";
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/search/index.php";
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/separator/index.php";
 include plugin_dir_path(__FILE__) . "src/extended-core-blocks/site-logo/index.php";

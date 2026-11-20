@@ -19,15 +19,9 @@ import { Fragment } from "@wordpress/element";
 
 import metadata from "./block.json";
 
-const iconRootDirectory = IconData.rootDirectory + "/action/print/";
-const iconPathSuffix = "/24px.svg";
-const iconStyles = [
-	"materialicons",
-	"materialiconsoutlined",
-	"materialiconsround",
-	"materialiconssharp",
-	"materialiconstwotone",
-];
+const iconRootDirectory = IconData.rootDirectory;
+const iconPathSuffix = "/print.svg";
+const iconStyles = ["filled", "outlined", "sharp", "two-tone"];
 
 registerBlockType(metadata.name, {
 	// block.json is the single source of truth for attributes, with one
@@ -87,7 +81,7 @@ registerBlockType(metadata.name, {
 
 		const chooseIconStyle = iconStyle => {
 			setAttributes({
-				buttonIconStyle: buttonIconStyle === iconStyle ? "materialicons" : iconStyle, //toggle
+				buttonIconStyle: buttonIconStyle === iconStyle ? "filled" : iconStyle, //toggle
 			});
 		};
 

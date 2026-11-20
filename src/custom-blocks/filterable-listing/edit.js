@@ -45,14 +45,15 @@ export default function filterableListingEdit({ attributes, setAttributes }) {
 	} = attributes;
 
 	// Supported arrows for pagination
-	const iconRootDirectory = IconData.rootDirectory + "/";
-	const iconPathSuffix = "/materialicons/24px.svg";
-	const allowedArrowsLeft = ["", "navigation/arrow_back", "navigation/chevron_left", "navigation/arrow_back_ios"];
+	const iconRootDirectory = IconData.rootDirectory;
+	const iconPathSuffix = ".svg";
+	const allowedArrowsLeft = ["", "filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios"];
 	const allowedArrowsRight = [
 		"",
-		"navigation/arrow_forward",
-		"navigation/chevron_right",
-		"navigation/arrow_forward_ios",
+		"filled/arrow_forward",
+		"filled/chevron_right",
+		"filled/east",
+		"filled/arrow_forward_ios",
 	];
 
 	// apiVersion 3: the wrapper element must carry the props returned by
