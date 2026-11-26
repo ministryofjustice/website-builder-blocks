@@ -2,10 +2,11 @@
  * Import blocks as components.
  */
 
+import "./button";
 import "./file";
 import "./group";
+import "./icon";
 import "./list";
-import "./button";
 import "./navigation";
 import "./post-date";
 import "./query-pagination";

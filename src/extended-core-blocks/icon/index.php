@@ -1,57 +1,74 @@
 <?php
 
-/**
- * Modify core icon block
- * This hooks into and modifies the frontend of core icon block
- * It loops round the icons we have in the assets directory and adds them to the block
- */
+add_action( "init", function() {
 
-add_action("init", function () {
-	if (!function_exists("wp_register_icon_collection")) {
+	if ( ! function_exists( "wp_register_icon_collection" ) ) {
 		return;
 	}
 
-	$variants = [
-		["materialicons", ""],
-		["materialiconsoutlined", " (outline)"],
-		["materialiconsround", " (rounded)"],
-		["materialiconssharp", " (sharp)"],
-		["materialiconstwotone", " (two-tone)"],
-	];
-
-	$level = plugin_dir_path(dirname(dirname(dirname(__FILE__))));
+	$level = plugin_dir_path( dirname( dirname( dirname( __FILE__ ) ) ) );
 	$icon_root = $level . "assets/icons";
 
-	foreach (glob($icon_root . "/*", GLOB_ONLYDIR) as $category_dir) {
-		$cat = sanitize_title(basename($category_dir));
+	foreach ( glob( $icon_root . "/*", GLOB_ONLYDIR ) as $category_dir ) {
+
+		$cat = sanitize_title( basename( $category_dir ) );
 		$collection = "wb_blocks_{$cat}";
 
-		wp_register_icon_collection($collection, [
-			"label" => __("Google Icons ($cat)", "wb_blocks"),
-		]);
+		wp_register_icon_collection(
+			$collection,
+			[
+				"label" => __( "Google Icons ({$cat})", "wb_blocks" ),
+			]
+		);
 
-		foreach (glob($category_dir . "/*", GLOB_ONLYDIR) as $icon_dir) {
-			$icon_name = basename($icon_dir);
+		foreach ( glob( $category_dir . "/*", GLOB_ONLYDIR ) as $icon_dir ) {
 
-			foreach ($variants as $variant) {
-				$svg = "$icon_dir/{$variant[0]}/24px.svg";
+			$icon_name = basename( $icon_dir );
 
-				if (!file_exists($svg)) {
+			/*
+			 * Register the normal icon in the library.
+			 */
+			$normal_svg = "{$icon_dir}/materialicons/24px.svg";
+
+			if ( file_exists( $normal_svg ) ) {
+
+				wp_register_icon(
+					"{$collection}/{$icon_name}_materialicons",
+					[
+						"label" => $icon_name,
+						"file_path" => $normal_svg,
+					]
+				);
+			}
+
+			/*
+			 * Register hidden variants.
+			 * These can be selected programmatically,
+			 * but won't appear separately in the picker.
+			 */
+			$extra_variants = [
+				"materialiconsoutlined",
+				"materialiconsround",
+				"materialiconssharp",
+				"materialiconstwotone",
+			];
+
+			foreach ( $extra_variants as $variant ) {
+
+				$svg = "{$icon_dir}/{$variant}/24px.svg";
+
+				if ( ! file_exists( $svg ) ) {
 					continue;
 				}
 
-				$name = $icon_name . $variant[1];
-				$slug = $icon_name . "_" . $variant[0];
-
-				$result = wp_register_icon("{$collection}/{$slug}", [
-					"label" => $name,
-					"file_path" => $svg,
-				]);
-
-				if (is_wp_error($result)) {
-					error_log($result->get_error_message());
-				}
+				wp_register_icon(
+					"{$collection}/{$icon_name}_{$variant}",
+					[
+						"label" => "{$icon_name} ({$variant})",
+						"file_path" => $svg,
+					]
+				);
 			}
 		}
 	}
-});
+} );
