@@ -9,6 +9,7 @@ add_action( "init", function() {
 	$level = plugin_dir_path( dirname( dirname( dirname( __FILE__ ) ) ) );
 	$icon_root = $level . "assets/icons";
 
+	$count = 0;
 	foreach ( glob( $icon_root . "/*", GLOB_ONLYDIR ) as $category_dir ) {
 
 		$cat = sanitize_title( basename( $category_dir ) );
@@ -39,6 +40,7 @@ add_action( "init", function() {
 						"file_path" => $normal_svg,
 					]
 				);
+				$count++;
 			}
 
 			/*
@@ -61,6 +63,8 @@ add_action( "init", function() {
 					continue;
 				}
 
+				$count++;
+
 				wp_register_icon(
 					"{$collection}/{$icon_name}_{$variant}",
 					[
@@ -71,4 +75,6 @@ add_action( "init", function() {
 			}
 		}
 	}
+//	echo $count;
+//	die();
 } );
