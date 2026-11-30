@@ -1,80 +1,43 @@
 <?php
 
-add_action( "init", function() {
-
-	if ( ! function_exists( "wp_register_icon_collection" ) ) {
+add_action("init", function () {
+	if (!function_exists("wp_register_icon_collection")) {
 		return;
 	}
 
-	$level = plugin_dir_path( dirname( dirname( dirname( __FILE__ ) ) ) );
-	$icon_root = $level . "assets/icons";
+	$level = plugin_dir_path(dirname(__FILE__, 3));
+	$icon_control_json = file_get_contents(plugin_dir_path(__FILE__) . "/icon-control-file.json");
 
-	$count = 0;
-	foreach ( glob( $icon_root . "/*", GLOB_ONLYDIR ) as $category_dir ) {
+	$icon_list = json_decode($icon_control_json, true);
+	$default_variants = $icon_list["metadata"]["default-variants"];
+	foreach ($icon_list["icons"] as $collection => $collection_icons) {
+		$collection_name = strtolower("wb_blocks_$collection");
+		wp_register_icon_collection($collection_name, [
+			"label" => __($collection, "wb_blocks"),
+		]);
 
-		$cat = sanitize_title( basename( $category_dir ) );
-		$collection = "wb_blocks_{$cat}";
+		foreach ($collection_icons as $icon) {
+			if ($icon["type"] == "Google") {
+				$icon_root = $level . "/node_modules/@material-design-icons/svg";
 
-		wp_register_icon_collection(
-			$collection,
-			[
-				"label" => __( "Google Icons ({$cat})", "wb_blocks" ),
-			]
-		);
-
-		foreach ( glob( $category_dir . "/*", GLOB_ONLYDIR ) as $icon_dir ) {
-
-			$icon_name = basename( $icon_dir );
-
-			/*
-			 * Register the normal icon in the library.
-			 */
-			$normal_svg = "{$icon_dir}/materialicons/24px.svg";
-
-			if ( file_exists( $normal_svg ) ) {
-
-				wp_register_icon(
-					"{$collection}/{$icon_name}_materialicons",
-					[
-						"label" => $icon_name,
-						"file_path" => $normal_svg,
-					]
-				);
-				$count++;
-			}
-
-			/*
-			 * Register hidden variants.
-			 * These can be selected programmatically,
-			 * but won't appear separately in the picker.
-			 */
-			$extra_variants = [
-				"materialiconsoutlined",
-				"materialiconsround",
-				"materialiconssharp",
-				"materialiconstwotone",
-			];
-
-			foreach ( $extra_variants as $variant ) {
-
-				$svg = "{$icon_dir}/{$variant}/24px.svg";
-
-				if ( ! file_exists( $svg ) ) {
-					continue;
+				$icon_variants = $default_variants;
+				if (array_key_exists("variants", $icon)) {
+					$icon_variants = $icon["variants"];
 				}
 
-				$count++;
-
-				wp_register_icon(
-					"{$collection}/{$icon_name}_{$variant}",
-					[
-						"label" => "{$icon_name} ({$variant})",
-						"file_path" => $svg,
-					]
-				);
+				foreach ($icon_variants as $variant) {
+					$file_name = "{$icon_root}/{$variant}/{$icon["icon"]}.svg";
+					$icon_name = count($icon_variants) === 1 ? $icon["name"] : $icon["name"] . " ($variant)";
+					if (file_exists($file_name)) {
+						wp_register_icon("$collection_name/{$icon["icon"]}_$variant", [
+							"label" => $icon_name,
+							"file_path" => $file_name,
+						]);
+					}
+				}
+			} else {
+				// custom, non-google icons
 			}
 		}
 	}
-//	echo $count;
-//	die();
-} );
+});

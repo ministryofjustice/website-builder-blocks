@@ -5,7 +5,6 @@
 import "./button";
 import "./file";
 import "./group";
-import "./icon";
 import "./list";
 import "./navigation";
 import "./post-date";
