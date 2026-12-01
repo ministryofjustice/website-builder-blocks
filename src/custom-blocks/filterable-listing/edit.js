@@ -47,16 +47,12 @@ export default function filterableListingEdit({ attributes, setAttributes }) {
 	// Supported arrows for pagination
 	const iconRootDirectory = IconData.rootDirectory;
 	const iconPathSuffix = ".svg";
-	const allowedArrowsLeft = [
-		"",
-		"filled/arrow_back",
-		"filled/chevron_left",
-		"filled/arrow_back_ios"
-	];
+	const allowedArrowsLeft = ["", "filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios"];
 	const allowedArrowsRight = [
 		"",
 		"filled/arrow_forward",
 		"filled/chevron_right",
+		"filled/east",
 		"filled/arrow_forward_ios",
 	];
 

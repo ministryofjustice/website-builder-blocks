@@ -11,18 +11,8 @@ import classnames from "classnames";
 const iconRootDirectory = IconData.rootDirectory;
 const iconPathSuffix = ".svg";
 // These two arrays should to be in synch
-const allowedArrowsLeft = [
-	"filled/keyboard_arrow_left",
-	"filled/arrow_back",
-	"filled/chevron_left",
-	"filled/arrow_back_ios",
-];
-const allowedArrowsRight = [
-	"filled/keyboard_arrow_right",
-	"filled/arrow_forward",
-	"filled/chevron_right",
-	"filled/arrow_forward_ios",
-];
+const allowedArrowsLeft = ["filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios"];
+const allowedArrowsRight = ["filled/arrow_forward", "filled/chevron_right", "filled/east", "filled/arrow_forward_ios"];
 const allowedIcons = [
 	"filled/start",
 	"filled/label_important",
@@ -340,4 +330,3 @@ const saveArrow = (props, blockType, attributes) => {
 	return props;
 };
 wp.hooks.addFilter("blocks.getSaveContent.extraProps", "wb-blocks/save-custom-arrow", saveArrow);
-/**/

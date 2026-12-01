@@ -2,8 +2,17 @@
 	"metadata": {
 		"title": "Icons available to all sites",
 		"description": "List of the icons which are selectable in the icon block",
+		"version": "1.0.0",
 		"default-variants": ["filled", "outlined", "round"],
-		"version": "1.0.0"
+		"supported-variants": {
+			"google": [
+				"filled",
+				"outlined",
+				"round",
+				"sharp",
+				"two-tone"
+			]
+		}
 	},
 	"icons": {
 		"Actions": [
@@ -11,50 +20,72 @@
 				"name": "Auto-renew",
 				"icon": "autorenew",
 				"variants": ["filled"],
-				"type": "Google"
+				"source": "google"
 			},
 			{
 				"name": "Tools",
 				"icon": "handyman",
-				"type": "Google"
+				"source": "google"
 			},
 			{
 				"name": "Lightbulb",
 				"icon": "lightbulb",
 				"variants": ["filled", "outlined", "round", "sharp"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["idea", "hint"]
+			},
+			{
+				"name": "Handshake",
+				"icon": "handshake",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["hand", "friendship"]
 			},
 			{
 				"name": "Home",
 				"icon": "home",
-				"type": "Google",
+				"source": "google",
 				"keywords": ["house", "main", "start", "dashboard"]
 			},
 			{
 				"name": "Person search",
 				"icon": "person_search",
 				"variants": ["outlined", "two-tone"],
-				"type": "Google"
+				"source": "google"
+			},
+			{
+				"name": "Two people",
+				"icon": "group",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["group"]
 			},
 			{
 				"name": "Two people",
 				"icon": "people_alt",
 				"variants": ["outlined", "two-tone"],
-				"type": "Google"
+				"source": "google",
+				"keywords": ["group"]
+			},
+			{
+				"name": "Three people",
+				"icon": "groups",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["group"]
 			},
 			{
 				"name": "School",
 				"icon": "school",
 				"variants": ["filled", "outlined", "round"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["graduation", "education", "university", "college", "student", "pupil"]
 			},
 			{
 				"name": "Search",
 				"icon": "search",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["find", "lookup", "query", "magnify", "magnifying glass"]
 			}
 		],
@@ -62,65 +93,56 @@
 			{
 				"name": "Account tree",
 				"icon": "account_tree",
-				"type": "Google",
+				"source": "google",
 				"keywords": ["network"]
 			},
 			{
 				"name": "Chat",
 				"icon": "chat",
 				"variants": ["filled", "outlined"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["bubble", "conversation", "message", "talk", "discussion"]
 			},
 			{
 				"name": "Key",
 				"icon": "vpn_key",
-				"type": "Google",
-				"keywords": ["lock","vpn"]
+				"source": "google",
+				"keywords": ["lock", "vpn"]
+			},
+			{
+				"name": "@",
+				"icon": "alternate_email",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["at", "mail", "email", "webmail", "message", "inbox", "send"]
 			},
 			{
 				"name": "Envelope",
 				"icon": "mail",
-				"variants": ["filled","outlined", "sharp" ],
-				"type": "Google",
+				"variants": ["filled", "outlined", "sharp"],
+				"source": "google",
 				"keywords": ["mail", "post", "email", "message", "inbox", "send"]
 			},
 			{
 				"name": "Envelope with dot",
 				"icon": "mark_email_unread",
-				"variants": ["filled","outlined", "sharp" ],
-				"type": "Google",
-				"keywords": ["envelope", "post", "email", "message", "inbox", "send","unread"]
+				"variants": ["filled", "outlined", "sharp"],
+				"source": "google",
+				"keywords": ["envelope", "post", "email", "message", "inbox", "send", "unread"]
 			},
 			{
 				"name": "Support agent",
 				"icon": "support_agent",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["tech support", "telephone", "phone", "operator"]
 			},
 			{
 				"name": "Telephone",
 				"icon": "phone",
 				"variants": ["filled", "outlined"],
-				"type": "Google",
-				"keywords": ["phone","call","ring"]
-			}
-		],
-		"Media": [
-			{
-				"name": "Play arrow",
-				"icon": "play_arrow",
-				"variants": ["filled", "outlined"],
-				"type": "Google",
-				"keywords": ["video", "start", "playback", "media"]
-			},
-			{
-				"name": "Pause",
-				"icon": "pause",
-				"variants": ["filled", "outlined"],
-				"type": "Google",
-				"keywords": ["stop", "hold", "playback", "media"]
+				"source": "google",
+				"keywords": ["phone", "call", "ring"]
 			}
 		],
 		"Money": [
@@ -128,28 +150,28 @@
 				"name": "Pound",
 				"icon": "currency_pound",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["money"]
 			},
 			{
 				"name": "Euro",
 				"icon": "euro",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["money"]
 			},
 			{
 				"name": "Dollar",
 				"icon": "attach_money",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["money"]
 			},
 			{
 				"name": "Yen",
 				"icon": "currency_yen",
 				"variants": ["filled"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["money"]
 			}
 		],
@@ -158,41 +180,41 @@
 				"name": "Bug",
 				"icon": "bug_report",
 				"variants": ["filled", "outlined"],
-				"type": "Google",
+				"source": "google",
 				"keywords": ["error"]
 			},
 			{
 				"name": "Shield",
 				"icon": "security",
 				"variants": ["filled"],
-				"type": "Google",
-				"keywords": ["security","guard"]
+				"source": "google",
+				"keywords": ["security", "guard"]
 			},
 			{
 				"name": "Other device",
 				"icon": "devices_other",
 				"variants": ["round", "sharp", "two-tone"],
-				"type": "Google",
-				"keywords": ["security","guard"]
+				"source": "google",
+				"keywords": ["computer", "gadget"]
 			},
 			{
 				"name": "Smartphone",
 				"icon": "smartphone",
-				"variants": ["round","sharp"],
-				"type": "Google",
-				"keywords": ["mobile", "phone", "handset", "device"]
+				"variants": ["round", "sharp"],
+				"source": "google",
+				"keywords": ["mobile", "telephone", "phone", "handset", "device"]
 			},
 			{
 				"name": "Laptop",
 				"icon": "laptop",
-				"variants": ["round","sharp"],
-				"type": "Google",
+				"variants": ["round", "sharp"],
+				"source": "google",
 				"keywords": ["computer", "notebook", "device", "workstation"]
 			},
 			{
 				"name": "Printer",
 				"icon": "print",
-				"type": "Google",
+				"source": "google",
 				"keywords": ["print", "document"]
 			}
 		]

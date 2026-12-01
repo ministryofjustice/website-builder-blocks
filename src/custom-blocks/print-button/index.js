@@ -21,12 +21,7 @@ import metadata from "./block.json";
 
 const iconRootDirectory = IconData.rootDirectory;
 const iconPathSuffix = "/print.svg";
-const iconStyles = [
-	"filled",
-	"outlined",
-	"sharp",
-	"two-tone",
-];
+const iconStyles = ["filled", "outlined", "sharp", "two-tone"];
 
 registerBlockType(metadata.name, {
 	// block.json is the single source of truth for attributes, with one
