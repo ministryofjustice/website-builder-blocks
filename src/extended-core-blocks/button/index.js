@@ -8,36 +8,36 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
-const iconRootDirectory = IconData.rootDirectory + "/";
-const iconPathSuffix = "/materialicons/24px.svg";
+const iconRootDirectory = IconData.newRootDirectory;
+const iconPathSuffix = ".svg";
 // These two arrays should to be in synch
 const allowedArrowsLeft = [
-	"hardware/keyboard_arrow_left",
-	"navigation/arrow_back",
-	"navigation/chevron_left",
-	"navigation/arrow_back_ios",
+	"filled/keyboard_arrow_left",
+	"filled/arrow_back",
+	"filled/chevron_left",
+	"filled/arrow_back_ios",
 ];
 const allowedArrowsRight = [
-	"hardware/keyboard_arrow_right",
-	"navigation/arrow_forward",
-	"navigation/chevron_right",
-	"navigation/arrow_forward_ios",
+	"filled/keyboard_arrow_right",
+	"filled/arrow_forward",
+	"filled/chevron_right",
+	"filled/arrow_forward_ios",
 ];
 const allowedIcons = [
-	"action/arrow_right_alt",
-	"av/play_arrow",
-	"navigation/check",
-	"action/check_circle",
-	"action/check_circle_outline",
-	"action/info",
-	"action/info_outline",
-	"action/help",
-	"action/help_outline",
-	"alert/error",
-	"alert/error_outline",
-	"toggle/star",
-	"action/label_important",
-	"action/label_important_outline",
+	"filled/start",
+	"filled/label_important",
+	"filled/play_arrow",
+	"filled/check",
+	"filled/check_circle",
+	"outlined/check_circle",
+	"filled/info",
+	"outlined/info",
+	"filled/help",
+	"filled/help_outline",
+	"filled/error",
+	"filled/error_outline",
+	"filled/star_rate",
+	"outlined/star_rate",
 ];
 
 wp.hooks.addFilter("blocks.registerBlockType", "wb-blocks/button-custom-arrow-attribute", function (settings, name) {
