@@ -9,7 +9,7 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
-const iconRootDirectory = IconData.newRootDirectory;
+const iconRootDirectory = IconData.rootDirectory;
 const iconPathSuffix = ".svg";
 const allowedIcons = [
 	"filled/remove",

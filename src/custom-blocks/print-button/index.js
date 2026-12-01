@@ -19,7 +19,7 @@ import { Fragment } from "@wordpress/element";
 
 import metadata from "./block.json";
 
-const iconRootDirectory = IconData.newRootDirectory;
+const iconRootDirectory = IconData.rootDirectory;
 const iconPathSuffix = "/print.svg";
 const iconStyles = [
 	"filled",

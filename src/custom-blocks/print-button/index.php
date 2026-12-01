@@ -18,7 +18,7 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 	$attribute_show_button_text = $attributes["buttonShowText"] ?? true;
 	$attribute_show_button_icon = $attributes["buttonShowIcon"] ?? false;
 	$attribute_button_icon_position = $attributes["buttonIconPosition"] ?? "right";
-	$attribute_button_icon_style = $attributes["buttonIconStyle"] ?? "materialicons";
+	$attribute_button_icon_style = $attributes["buttonIconStyle"] ?? "filled";
 	$attribute_button_icon_size = $attributes["buttonIconSize"] ?? 1;
 	$frontend_icon_size = $attribute_show_button_text ? 1 : $attribute_button_icon_size;
 
@@ -39,20 +39,6 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 		"i" => [],
 	];
 
-	/*
-		A little bit of code which converts old values to the new values
-	*/
-	$icon_conversion = array(
-		"materialicons"=>"filled",
-		"materialiconsoutlined"=>"outlined",
-		"materialiconsround"=>"round",
-		"materialiconssharp"=>"sharp",
-		"materialiconstwotone"=>"two-tone",
-	);
-
-	$icon_style = array_key_exists($attribute_button_icon_style,$icon_conversion) ? $icon_conversion[$attribute_button_icon_style] : $attribute_button_icon_style;
-
-
 	// The aria-label has to be plain text: it is an attribute, so markup in it is
 	// read out literally by assistive technology rather than rendered. Note the
 	// emptiness check runs on the stripped value — "<strong></strong>" is not
@@ -64,7 +50,7 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 	$button_aria_label = $button_text_plain !== "" ? $button_text_plain : "Print this page";
 
 	$print_icon_url = plugins_url(
-		"/node_modules/@material-design-icons/svg/" . $icon_style . "/print.svg",
+		"/node_modules/@material-design-icons/svg/" . $attribute_button_icon_style . "/print.svg",
 		dirname(__DIR__, 3) . "/website-builder-blocks.php",
 	);
 
