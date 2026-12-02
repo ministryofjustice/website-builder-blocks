@@ -17,7 +17,7 @@ add_action("init", function () {
 		]);
 
 		foreach ($collection_icons as $icon) {
-			if ($icon["type"] == "Google") {
+			if ($icon["source"] == "google") {
 				$icon_root = $level . "/node_modules/@material-design-icons/svg";
 
 				$icon_variants = $default_variants;
@@ -35,8 +35,19 @@ add_action("init", function () {
 						]);
 					}
 				}
-			} else {
+			} elseif ($icon["source"] == "here") {
 				// custom, non-google icons
+				$icon_name = $icon["name"];
+				$icon_root = plugin_dir_path(__FILE__) . "custom-icons";
+				$icon_path = "$icon_root/${icon["icon"]}.svg";
+				$custom_icons = glob("$icon_root/*.svg") ?: [];
+				if (!in_array($icon_path, $custom_icons)) {
+					continue;
+				}
+				wp_register_icon("$collection_name/{$icon["icon"]}_custom", [
+					"label" => $icon_name,
+					"file_path" => $icon_path,
+				]);
 			}
 		}
 	}

@@ -5,13 +5,7 @@
 		"version": "1.0.0",
 		"default-variants": ["filled", "outlined", "round"],
 		"supported-variants": {
-			"google": [
-				"filled",
-				"outlined",
-				"round",
-				"sharp",
-				"two-tone"
-			]
+			"google": ["filled", "outlined", "round", "sharp", "two-tone"]
 		}
 	},
 	"icons": {
@@ -216,6 +210,14 @@
 				"icon": "print",
 				"source": "google",
 				"keywords": ["print", "document"]
+			}
+		],
+		"Government": [
+			{
+				"name": "Crown",
+				"icon": "crown",
+				"source": "here",
+				"keywords": ["government", "gov.uk", "hmg"]
 			}
 		]
 	}
