@@ -6,9 +6,13 @@ add_action("init", function () {
 	}
 
 	$level = plugin_dir_path(dirname(__FILE__, 3));
-	$icon_control_json = file_get_contents(plugin_dir_path(__FILE__) . "/icon-control-file.json");
+	$icon_control_json = plugin_dir_path(__FILE__) . "icon-control-file.json";
+	if (empty($icon_control_json)) {
+		return;
+	}
+	$icon_control = file_get_contents($icon_control_json);
 
-	$icon_list = json_decode($icon_control_json, true);
+	$icon_list = json_decode($icon_control, true);
 	$default_variants = $icon_list["metadata"]["default-variants"];
 	foreach ($icon_list["icons"] as $collection => $collection_icons) {
 		$collection_name = strtolower("wb_blocks_$collection");
