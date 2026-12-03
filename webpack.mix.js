@@ -84,14 +84,11 @@ Object.values(iconConfig.icons).forEach(category => {
 });
 
 const additionalIcons = JSON.parse(
-	fs.readFileSync(
-		path.resolve(__dirname, "assets/icons/additional-icon-list.json"),
-		"utf8"
-	)
+	fs.readFileSync(path.resolve(__dirname, "assets/icons/additional-icon-list.json"), "utf8"),
 );
 
-Object.values(additionalIcons.icons).forEach((group) => {
-	group.forEach((iconPath) => {
+Object.values(additionalIcons.icons).forEach(group => {
+	group.forEach(iconPath => {
 		const [variant, iconFile] = iconPath.split("/");
 
 		const icon = iconFile.replace(".svg", "");
@@ -105,14 +102,8 @@ Object.values(additionalIcons.icons).forEach((group) => {
 		copied.add(key);
 
 		patterns.push({
-			from: path.resolve(
-				__dirname,
-				`node_modules/@material-design-icons/svg/${variant}/${icon}.svg`
-			),
-			to: path.resolve(
-				__dirname,
-				`build/material-icons/${variant}/${icon}.svg`
-			),
+			from: path.resolve(__dirname, `node_modules/@material-design-icons/svg/${variant}/${icon}.svg`),
+			to: path.resolve(__dirname, `build/material-icons/${variant}/${icon}.svg`),
 		});
 	});
 });
@@ -125,16 +116,14 @@ patterns.forEach(({ from, to }) => {
 const manifestPath = path.resolve(__dirname, "mix-manifest.json");
 
 mix_.then(() => {
-    if (!fs.existsSync(manifestPath)) {
-        return;
-    }
+	if (!fs.existsSync(manifestPath)) {
+		return;
+	}
 
-    const manifest = JSON.parse(
-        fs.readFileSync(manifestPath, "utf8")
-    );
+	const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
-    if (Object.keys(manifest).length === 0) {
-        fs.unlinkSync(manifestPath);
-        console.log("Removed empty mix-manifest.json");
-    }
+	if (Object.keys(manifest).length === 0) {
+		fs.unlinkSync(manifestPath);
+		console.log("Removed empty mix-manifest.json");
+	}
 });
