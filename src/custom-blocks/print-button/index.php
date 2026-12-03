@@ -50,7 +50,7 @@ function wb_blocks_render_callback_print_button_block($attributes, $content)
 	$button_aria_label = $button_text_plain !== "" ? $button_text_plain : "Print this page";
 
 	$print_icon_url = plugins_url(
-		"/node_modules/@material-design-icons/svg/" . $attribute_button_icon_style . "/print.svg",
+		"/build/material-icons/" . $attribute_button_icon_style . "/print.svg",
 		dirname(__DIR__, 3) . "/website-builder-blocks.php",
 	);
 
