@@ -6,8 +6,9 @@ add_action("init", function () {
 	}
 
 	$level = plugin_dir_path(dirname(__FILE__, 3));
-	$icon_control_json = plugin_dir_path(__FILE__) . "icon-control-file.json";
-	if (empty($icon_control_json)) {
+	$icon_control_json = $level . "/assets/icons/icon-control-file.json";
+	if (!file_exists($icon_control_json)) {
+		error_log("Missing file: $icon_control_json");
 		return;
 	}
 	$icon_control = file_get_contents($icon_control_json);
