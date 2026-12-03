@@ -1,0 +1,52 @@
+{
+	"metadata": {
+		"title": "Icons used in other blocks",
+		"description": "List of the icons which are used in other blocks, but not registered for use in the icon block",
+		"version": "1.0.0"
+	},
+	"icons": {
+		"button": [
+			"filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios",
+			"filled/arrow_forward", "filled/chevron_right", "filled/east", "filled/arrow_forward_ios",
+			"filled/start",
+			"filled/label_important",
+			"filled/play_arrow",
+			"filled/check",
+			"filled/check_circle",
+			"outlined/check_circle",
+			"filled/info",
+			"outlined/info",
+			"filled/help",
+			"filled/help_outline",
+			"filled/error",
+			"filled/error_outline",
+			"filled/star_rate",
+			"outlined/star_rate"
+		],
+		"list": [
+			"filled/remove",
+			"filled/check",
+			"filled/check_circle",
+			"outlined/check_circle",
+			"filled/info",
+			"outlined/info",
+			"filled/help",
+			"filled/help_outline",
+			"filled/error",
+			"filled/error_outline",
+			"filled/star_rate",
+			"outlined/star_rate",
+			"filled/chevron_right",
+			"filled/play_arrow",
+			"filled/label_important",
+			"filled/arrow_right_alt"
+		],
+		"print-button": ["filled/print", "outlined/print", "sharp/print", "two-tone/print"],
+		"filterable-listing":[
+			"filled/arrow_forward",
+			"filled/chevron_right",
+			"filled/east",
+			"filled/arrow_forward_ios"
+		]
+	}
+}

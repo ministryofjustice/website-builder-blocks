@@ -177,7 +177,7 @@ function wb_blocks_localize_icon_data()
 		return basename($directory);
 	}, $icon_directories);
 	$icons = [];
-	$icon_dir = plugins_url("node_modules/@material-design-icons/svg/", __FILE__);
+	$icon_dir = plugins_url("build/material-icons/", __FILE__);
 	$old_icon_dir = plugins_url("assets/icons", __FILE__);
 	$icon_style_choices = [["Outlined", "outlined"], ["Rounded", "round"], ["Sharp", "sharp"], ["Two-tone", "twotone"]];
 

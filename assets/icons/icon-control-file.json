@@ -1,6 +1,6 @@
 {
 	"metadata": {
-		"title": "Icons available to all sites",
+		"title": "Icons for the core icon block ",
 		"description": "List of the icons which are selectable in the icon block",
 		"version": "1.0.0",
 		"default-variants": ["filled", "outlined", "round"],

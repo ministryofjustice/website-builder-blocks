@@ -23,7 +23,7 @@ add_action("init", function () {
 
 		foreach ($collection_icons as $icon) {
 			if ($icon["source"] == "google") {
-				$icon_root = $level . "/node_modules/@material-design-icons/svg";
+				$icon_root = $level . "/build/material-icons";
 
 				$icon_variants = $default_variants;
 				if (array_key_exists("variants", $icon)) {
