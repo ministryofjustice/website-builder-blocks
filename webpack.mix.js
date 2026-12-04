@@ -55,7 +55,7 @@ const path = require("path");
 const iconConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname, "assets/icons/icon-control-file.json"), "utf8"));
 
 // Copying any registered icons over from the node_modules directory to the build dir
-const defaultVariants = iconConfig.metadata["default-variants"] || [];
+const defaultVariants = iconConfig.metadata["default-variants"]?.google || [];
 const patterns = [];
 const copied = new Set();
 
