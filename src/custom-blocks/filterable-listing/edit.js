@@ -19,6 +19,16 @@ const d = new Date();
 
 const noItemSelectedText = "No item selected"; // Text in editor to shew that no item will be displayed
 
+/**
+ * Pagination arrow icons
+ * We get the approved pagination arrow icons from the control file
+ */
+const iconRootDirectory = IconData.rootDirectory;
+const iconControl = await fetch(IconData.control).then(r => r.json());
+const allowedArrowsLeft = [""].concat(iconControl["extra-icons"]["filterable-listing-left"]);
+const allowedArrowsRight = [""].concat(iconControl["extra-icons"]["filterable-listing-right"]);
+const iconPathSuffix = ".svg";
+
 export default function filterableListingEdit({ attributes, setAttributes }) {
 	const {
 		listingPostType,
@@ -43,18 +53,6 @@ export default function filterableListingEdit({ attributes, setAttributes }) {
 		blockID,
 		variant,
 	} = attributes;
-
-	// Supported arrows for pagination
-	const iconRootDirectory = IconData.rootDirectory;
-	const iconPathSuffix = ".svg";
-	const allowedArrowsLeft = ["", "filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios"];
-	const allowedArrowsRight = [
-		"",
-		"filled/arrow_forward",
-		"filled/chevron_right",
-		"filled/east",
-		"filled/arrow_forward_ios",
-	];
 
 	// apiVersion 3: the wrapper element must carry the props returned by
 	// useBlockProps, and className is no longer read out of attributes here —

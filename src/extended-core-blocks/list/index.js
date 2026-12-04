@@ -9,26 +9,14 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
+/**
+ * List custon bullet icons
+ * We get the approved icons from the control file
+ */
 const iconRootDirectory = IconData.rootDirectory;
+const iconControl = await fetch(IconData.control).then(r => r.json());
+const allowedIcons = iconControl["extra-icons"]["list"];
 const iconPathSuffix = ".svg";
-const allowedIcons = [
-	"filled/remove",
-	"filled/check",
-	"filled/check_circle",
-	"outlined/check_circle",
-	"filled/info",
-	"outlined/info",
-	"filled/help",
-	"filled/help_outline",
-	"filled/error",
-	"filled/error_outline",
-	"filled/star_rate",
-	"outlined/star_rate",
-	"filled/chevron_right",
-	"filled/play_arrow",
-	"filled/label_important",
-	"filled/arrow_right_alt",
-];
 
 registerBlockStyle("core/list", {
 	name: "horizontal",

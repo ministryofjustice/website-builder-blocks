@@ -20,8 +20,14 @@ import { Fragment } from "@wordpress/element";
 import metadata from "./block.json";
 
 const iconRootDirectory = IconData.rootDirectory;
-const iconPathSuffix = "/print.svg";
-const iconStyles = ["filled", "outlined", "sharp", "two-tone"];
+
+/**
+ * We get the approved print icons from the control file
+ * We then present them as the options to the editor
+ */
+const iconControl = await fetch(IconData.control).then(r => r.json());
+const iconStyles = iconControl["extra-icons"]["print-button"];
+const iconPathSuffix = ".svg";
 
 registerBlockType(metadata.name, {
 	// block.json is the single source of truth for attributes, with one
@@ -81,7 +87,7 @@ registerBlockType(metadata.name, {
 
 		const chooseIconStyle = iconStyle => {
 			setAttributes({
-				buttonIconStyle: buttonIconStyle === iconStyle ? "filled" : iconStyle, //toggle
+				buttonIconStyle: buttonIconStyle === iconStyle ? "filled/print" : iconStyle, //toggle
 			});
 		};
 

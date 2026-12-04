@@ -8,27 +8,15 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
+/**
+ * We get the approved button icons from the control file
+ */
 const iconRootDirectory = IconData.rootDirectory;
+const iconControl = await fetch(IconData.control).then(r => r.json());
+const allowedArrowsLeft = iconControl["extra-icons"]["button-left"];
+const allowedArrowsRight = iconControl["extra-icons"]["button-right"];
+const allowedIcons = iconControl["extra-icons"]["button"];
 const iconPathSuffix = ".svg";
-// These two arrays should to be in synch
-const allowedArrowsLeft = ["filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios"];
-const allowedArrowsRight = ["filled/arrow_forward", "filled/chevron_right", "filled/east", "filled/arrow_forward_ios"];
-const allowedIcons = [
-	"filled/start",
-	"filled/label_important",
-	"filled/play_arrow",
-	"filled/check",
-	"filled/check_circle",
-	"outlined/check_circle",
-	"filled/info",
-	"outlined/info",
-	"filled/help",
-	"filled/help_outline",
-	"filled/error",
-	"filled/error_outline",
-	"filled/star_rate",
-	"outlined/star_rate",
-];
 
 wp.hooks.addFilter("blocks.registerBlockType", "wb-blocks/button-custom-arrow-attribute", function (settings, name) {
 	if (name !== "core/button") return settings;

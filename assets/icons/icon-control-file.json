@@ -235,9 +235,19 @@
 	},
 	"extra-icons": {
 		"description":"Icons used in other blocks, but not the core icon block",
+		"button-left": [
+			"filled/arrow_back",
+			"filled/chevron_left",
+			"filled/west",
+			"filled/arrow_back_ios"
+		],
+		"button-right": [
+			"filled/arrow_forward",
+			"filled/chevron_right",
+			"filled/east",
+			"filled/arrow_forward_ios"
+		],
 		"button": [
-			"filled/arrow_back", "filled/chevron_left", "filled/west", "filled/arrow_back_ios",
-			"filled/arrow_forward", "filled/chevron_right", "filled/east", "filled/arrow_forward_ios",
 			"filled/start",
 			"filled/label_important",
 			"filled/play_arrow",
@@ -271,8 +281,19 @@
 			"filled/label_important",
 			"filled/arrow_right_alt"
 		],
-		"print-button": ["filled/print", "outlined/print", "sharp/print", "two-tone/print"],
-		"filterable-listing":[
+		"print-button": [
+			"filled/print",
+			"outlined/print",
+			"sharp/print",
+			"two-tone/print"
+		],
+		"filterable-listing-left":[
+			"filled/arrow_back",
+			"filled/chevron_left",
+			"filled/west",
+			"filled/arrow_back_ios"
+		],
+		"filterable-listing-right":[
 			"filled/arrow_forward",
 			"filled/chevron_right",
 			"filled/east",
