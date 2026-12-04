@@ -12,7 +12,7 @@ import classnames from "classnames";
  * We get the approved button icons from the control file
  */
 const iconRootDirectory = IconData.rootDirectory;
-import iconControl from "../../../assets/icons/icon-control-file.json";
+const iconControl = IconData.control;
 const allowedArrowsLeft = iconControl["extra-icons"]["button-left"];
 const allowedArrowsRight = iconControl["extra-icons"]["button-right"];
 const allowedIcons = iconControl["extra-icons"]["button"];

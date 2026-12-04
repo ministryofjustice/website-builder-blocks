@@ -24,7 +24,7 @@ const noItemSelectedText = "No item selected"; // Text in editor to shew that no
  * We get the approved pagination arrow icons from the control file
  */
 const iconRootDirectory = IconData.rootDirectory;
-const iconControl = await fetch(IconData.control).then(r => r.json());
+const iconControl = IconData.control;
 const allowedArrowsLeft = [""].concat(iconControl["extra-icons"]["filterable-listing-left"]);
 const allowedArrowsRight = [""].concat(iconControl["extra-icons"]["filterable-listing-right"]);
 const iconPathSuffix = ".svg";

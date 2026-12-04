@@ -14,7 +14,7 @@ import classnames from "classnames";
  * We get the approved icons from the control file
  */
 const iconRootDirectory = IconData.rootDirectory;
-const iconControl = await fetch(IconData.control).then(r => r.json());
+const iconControl = IconData.control;
 const allowedIcons = iconControl["extra-icons"]["list"];
 const iconPathSuffix = ".svg";
 

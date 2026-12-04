@@ -25,7 +25,7 @@ const iconRootDirectory = IconData.rootDirectory;
  * We get the approved print icons from the control file
  * We then present them as the options to the editor
  */
-const iconControl = await fetch(IconData.control).then(r => r.json());
+const iconControl = IconData.control;
 const iconStyles = iconControl["extra-icons"]["print-button"];
 const iconPathSuffix = ".svg";
 
