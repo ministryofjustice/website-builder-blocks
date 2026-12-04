@@ -1,0 +1,305 @@
+{
+	"metadata": {
+		"title": "Icons for the core icon block ",
+		"description": "List of the icons which are selectable in the icon block",
+		"version": "1.0.0",
+		"default-variants": {
+			"google":["filled", "outlined", "round"]
+		},
+		"variant-info": {
+			"google": {
+				"filled":"filled",
+				"outlined":"outlined",
+				"round":"rounded",
+				"sharp":"squared",
+				"two-tone":"two-tone"
+			}
+		}
+	},
+	"icons": {
+		"Actions": [
+			{
+				"name": "Auto-renew",
+				"icon": "autorenew",
+				"variants": ["filled"],
+				"source": "google"
+			},
+			{
+				"name": "Tools",
+				"icon": "handyman",
+				"source": "google"
+			},
+			{
+				"name": "Lightbulb",
+				"icon": "lightbulb",
+				"variants": ["filled", "outlined", "round", "sharp"],
+				"source": "google",
+				"keywords": ["idea", "hint"]
+			},
+			{
+				"name": "Handshake",
+				"icon": "handshake",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["hand", "friendship"]
+			},
+			{
+				"name": "Home",
+				"icon": "home",
+				"source": "google",
+				"keywords": ["house", "main", "start", "dashboard"]
+			},
+			{
+				"name": "Person search",
+				"icon": "person_search",
+				"variants": ["outlined", "two-tone"],
+				"source": "google"
+			},
+			{
+				"name": "Two people",
+				"icon": "group",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["group"]
+			},
+			{
+				"name": "Two people",
+				"icon": "people_alt",
+				"variants": ["outlined", "two-tone"],
+				"source": "google",
+				"keywords": ["group"]
+			},
+			{
+				"name": "Three people",
+				"icon": "groups",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["group"]
+			},
+			{
+				"name": "Learning",
+				"icon": "school",
+				"variants": ["filled", "outlined", "round"],
+				"source": "google",
+				"keywords": ["graduation", "education", "university", "college", "student", "pupil", "school"]
+			},
+			{
+				"name": "Search",
+				"icon": "search",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["find", "lookup", "query", "magnify", "magnifying glass"]
+			}
+		],
+		"Communication": [
+			{
+				"name": "Organization chart",
+				"icon": "account_tree",
+				"source": "google",
+				"keywords": ["network","hierarchy","structure","account tree","network"]
+			},
+			{
+				"name": "Chat",
+				"icon": "chat",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["bubble", "conversation", "message", "talk", "discussion"]
+			},
+			{
+				"name": "Key",
+				"icon": "vpn_key",
+				"source": "google",
+				"keywords": ["lock", "vpn"]
+			},
+			{
+				"name": "@",
+				"icon": "alternate_email",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["at", "mail", "email", "webmail", "message", "inbox", "send", "snail"]
+			},
+			{
+				"name": "Envelope",
+				"icon": "mail",
+				"variants": ["filled", "outlined", "sharp"],
+				"source": "google",
+				"keywords": ["mail", "post", "email", "message", "inbox", "send"]
+			},
+			{
+				"name": "Envelope with dot",
+				"icon": "mark_email_unread",
+				"variants": ["filled", "outlined", "sharp"],
+				"source": "google",
+				"keywords": ["envelope", "post", "email", "message", "inbox", "send", "unread"]
+			},
+			{
+				"name": "Support agent",
+				"icon": "support_agent",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["tech support", "telephone", "phone", "operator"]
+			},
+			{
+				"name": "Telephone",
+				"icon": "phone",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["phone", "call", "ring"]
+			}
+		],
+		"Money": [
+			{
+				"name": "Pound",
+				"icon": "currency_pound",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["money", "sterling", "GBP", "£", "₤"]
+			},
+			{
+				"name": "Euro",
+				"icon": "euro",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["money", "EUR", "€"]
+			},
+			{
+				"name": "Dollar",
+				"icon": "attach_money",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["money", "USD", "CAD", "AUD", "NZD", "HKD", "$"]
+			},
+			{
+				"name": "Yen",
+				"icon": "currency_yen",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["money", "JPY", "¥"]
+			},
+			{
+				"name": "Stylized pound",
+				"icon": "pound",
+				"source": "here",
+				"keywords": ["money", "sterling", "GBP", "£", "₤"]
+			}
+		],
+		"Devices": [
+			{
+				"name": "Bug",
+				"icon": "bug_report",
+				"variants": ["filled", "outlined"],
+				"source": "google",
+				"keywords": ["error"]
+			},
+			{
+				"name": "Shield",
+				"icon": "security",
+				"variants": ["filled"],
+				"source": "google",
+				"keywords": ["security", "guard"]
+			},
+			{
+				"name": "Other device",
+				"icon": "devices_other",
+				"variants": ["round", "sharp", "two-tone"],
+				"source": "google",
+				"keywords": ["computer", "gadget"]
+			},
+			{
+				"name": "Smartphone",
+				"icon": "smartphone",
+				"variants": ["round", "sharp"],
+				"source": "google",
+				"keywords": ["mobile", "telephone", "phone", "handset", "device"]
+			},
+			{
+				"name": "Laptop",
+				"icon": "laptop",
+				"variants": ["round", "sharp"],
+				"source": "google",
+				"keywords": ["computer", "notebook", "device", "workstation"]
+			},
+			{
+				"name": "Printer",
+				"icon": "print",
+				"source": "google",
+				"keywords": ["print", "document"]
+			}
+		],
+		"Government": [
+			{
+				"name": "Crown",
+				"icon": "crown",
+				"source": "here",
+				"keywords": ["government", "gov.uk", "hmg"]
+			}
+		]
+	},
+	"extra-icons": {
+		"description":"Icons used in other blocks, but not the core icon block",
+		"button-left": [
+			"filled/arrow_back",
+			"filled/chevron_left",
+			"filled/west",
+			"filled/arrow_back_ios"
+		],
+		"button-right": [
+			"filled/arrow_forward",
+			"filled/chevron_right",
+			"filled/east",
+			"filled/arrow_forward_ios"
+		],
+		"button": [
+			"filled/start",
+			"filled/label_important",
+			"filled/play_arrow",
+			"filled/check",
+			"filled/check_circle",
+			"outlined/check_circle",
+			"filled/info",
+			"outlined/info",
+			"filled/help",
+			"filled/help_outline",
+			"filled/error",
+			"filled/error_outline",
+			"filled/star_rate",
+			"outlined/star_rate"
+		],
+		"list": [
+			"filled/remove",
+			"filled/check",
+			"filled/check_circle",
+			"outlined/check_circle",
+			"filled/info",
+			"outlined/info",
+			"filled/help",
+			"filled/help_outline",
+			"filled/error",
+			"filled/error_outline",
+			"filled/star_rate",
+			"outlined/star_rate",
+			"filled/chevron_right",
+			"filled/play_arrow",
+			"filled/label_important",
+			"filled/arrow_right_alt"
+		],
+		"print-button": [
+			"filled/print",
+			"outlined/print",
+			"sharp/print",
+			"two-tone/print"
+		],
+		"filterable-listing-left":[
+			"filled/arrow_back",
+			"filled/chevron_left",
+			"filled/west",
+			"filled/arrow_back_ios"
+		],
+		"filterable-listing-right":[
+			"filled/arrow_forward",
+			"filled/chevron_right",
+			"filled/east",
+			"filled/arrow_forward_ios"
+		]
+	}
+}
