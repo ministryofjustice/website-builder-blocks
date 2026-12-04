@@ -4,8 +4,14 @@
 		"description": "List of the icons which are selectable in the icon block",
 		"version": "1.0.0",
 		"default-variants": ["filled", "outlined", "round"],
-		"supported-variants": {
-			"google": ["filled", "outlined", "round", "sharp", "two-tone"]
+		"variant-info": {
+			"google": {
+				"filled":"filled",
+				"outlined":"outlined",
+				"round":"rounded",
+				"sharp":"squared",
+				"two-tone":"two-tone"
+			}
 		}
 	},
 	"icons": {
@@ -69,11 +75,11 @@
 				"keywords": ["group"]
 			},
 			{
-				"name": "School",
+				"name": "Learning",
 				"icon": "school",
 				"variants": ["filled", "outlined", "round"],
 				"source": "google",
-				"keywords": ["graduation", "education", "university", "college", "student", "pupil"]
+				"keywords": ["graduation", "education", "university", "college", "student", "pupil", "school"]
 			},
 			{
 				"name": "Search",
@@ -85,10 +91,10 @@
 		],
 		"Communication": [
 			{
-				"name": "Account tree",
+				"name": "Organization chart",
 				"icon": "account_tree",
 				"source": "google",
-				"keywords": ["network"]
+				"keywords": ["network","hierarchy","structure","account tree","network"]
 			},
 			{
 				"name": "Chat",
@@ -108,7 +114,7 @@
 				"icon": "alternate_email",
 				"variants": ["filled"],
 				"source": "google",
-				"keywords": ["at", "mail", "email", "webmail", "message", "inbox", "send"]
+				"keywords": ["at", "mail", "email", "webmail", "message", "inbox", "send", "snail"]
 			},
 			{
 				"name": "Envelope",
@@ -145,28 +151,34 @@
 				"icon": "currency_pound",
 				"variants": ["filled"],
 				"source": "google",
-				"keywords": ["money"]
+				"keywords": ["money", "sterling", "GBP", "£", "₤"]
 			},
 			{
 				"name": "Euro",
 				"icon": "euro",
 				"variants": ["filled"],
 				"source": "google",
-				"keywords": ["money"]
+				"keywords": ["money", "EUR", "€"]
 			},
 			{
 				"name": "Dollar",
 				"icon": "attach_money",
 				"variants": ["filled"],
 				"source": "google",
-				"keywords": ["money"]
+				"keywords": ["money", "USD", "CAD", "AUD", "NZD", "HKD", "$"]
 			},
 			{
 				"name": "Yen",
 				"icon": "currency_yen",
 				"variants": ["filled"],
 				"source": "google",
-				"keywords": ["money"]
+				"keywords": ["money", "JPY", "¥"]
+			},
+			{
+				"name": "Stylized pound",
+				"icon": "pound",
+				"source": "here",
+				"keywords": ["money", "sterling", "GBP", "£", "₤"]
 			}
 		],
 		"Devices": [

@@ -14,6 +14,7 @@ add_action("init", function () {
 	$icon_control = file_get_contents($icon_control_json);
 
 	$icon_list = json_decode($icon_control, true);
+	$variants = $icon_list["metadata"]["variant-info"];
 	$default_variants = $icon_list["metadata"]["default-variants"];
 	foreach ($icon_list["icons"] as $collection => $collection_icons) {
 		$collection_name = strtolower("wb_blocks_$collection");
@@ -32,7 +33,7 @@ add_action("init", function () {
 
 				foreach ($icon_variants as $variant) {
 					$file_name = "{$icon_root}/{$variant}/{$icon["icon"]}.svg";
-					$icon_name = count($icon_variants) === 1 ? $icon["name"] : $icon["name"] . " ($variant)";
+					$icon_name = count($icon_variants) === 1 ? $icon["name"] : $icon["name"] . " ({$variants[$icon["source"]][$variant]})";
 					if (file_exists($file_name)) {
 						wp_register_icon("$collection_name/{$icon["icon"]}_$variant", [
 							"label" => $icon_name,
