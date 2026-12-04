@@ -26,7 +26,7 @@ add_action("init", function () {
 			if ($icon["source"] == "google") {
 				$icon_root = $level . "/build/material-icons";
 
-				$icon_variants = $default_variants;
+				$icon_variants = $default_variants["google"];
 				if (array_key_exists("variants", $icon)) {
 					$icon_variants = $icon["variants"];
 				}
@@ -36,7 +36,7 @@ add_action("init", function () {
 					$icon_name =
 						count($icon_variants) === 1
 							? $icon["name"]
-							: $icon["name"] . " ({$variants[$icon["source"]][$variant]})";
+							: $icon["name"] . " ({$variants["google"][$variant]})";
 					if (file_exists($file_name)) {
 						wp_register_icon("$collection_name/{$icon["icon"]}_$variant", [
 							"label" => $icon_name,

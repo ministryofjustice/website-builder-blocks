@@ -3,7 +3,9 @@
 		"title": "Icons for the core icon block ",
 		"description": "List of the icons which are selectable in the icon block",
 		"version": "1.0.0",
-		"default-variants": ["filled", "outlined", "round"],
+		"default-variants": {
+			"google":["filled", "outlined", "round"]
+		},
 		"variant-info": {
 			"google": {
 				"filled":"filled",
