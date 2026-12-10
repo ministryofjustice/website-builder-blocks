@@ -231,7 +231,13 @@
 				"name": "Crown",
 				"icon": "crown",
 				"source": "here",
-				"keywords": ["government", "gov.uk", "hmg"]
+				"keywords": ["government", "gov.uk", "hmg", "royal"]
+			},
+			{
+				"name": "Government Crest",
+				"icon": "crest",
+				"source": "here",
+				"keywords": ["government", "arms", "hmg", "royal"]
 			}
 		]
 	},
