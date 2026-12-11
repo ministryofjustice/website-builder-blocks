@@ -53,5 +53,8 @@
 		"watch:block:styles": "webpack --watch --progress --config=node_modules/laravel-mix/setup/webpack.config.js",
 		"watch": "npm-run-all --parallel watch:block:js watch:block:styles watch:tailwind watch:tailwind:backend",
 		"test:unit": "wp-scripts test-unit-js"
+	},
+	"dependencies": {
+		"@material-design-icons/svg": "^0.14.15"
 	}
 }

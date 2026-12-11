@@ -9,26 +9,14 @@ import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/b
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
 
-const iconRootDirectory = IconData.rootDirectory + "/";
-const iconPathSuffix = "/materialicons/24px.svg";
-const allowedIcons = [
-	"content/remove",
-	"navigation/check",
-	"action/check_circle",
-	"action/check_circle_outline",
-	"action/info",
-	"action/info_outline",
-	"navigation/chevron_right",
-	"av/play_arrow",
-	"action/help",
-	"action/help_outline",
-	"alert/error",
-	"alert/error_outline",
-	"toggle/star",
-	"action/label_important",
-	"action/label_important_outline",
-	"action/arrow_right_alt",
-];
+/**
+ * List custon bullet icons
+ * We get the approved icons from the control file
+ */
+const iconRootDirectory = IconData.rootDirectory;
+const iconControl = IconData.control;
+const allowedIcons = iconControl["extra-icons"]["list"];
+const iconPathSuffix = ".svg";
 
 registerBlockStyle("core/list", {
 	name: "horizontal",
