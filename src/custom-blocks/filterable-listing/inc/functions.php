@@ -442,6 +442,3 @@ function wb_blocks_filterable_listing_block_validate_date($date)
 
 	return false; // Invalid date
 }
-?>
-
-
