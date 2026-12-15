@@ -52,7 +52,7 @@ if (mix_.inProduction()) {
 const fs = require("fs");
 const path = require("path");
 
-const iconConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname, "assets/icons/icons.json"), "utf8"));
+const iconConfig = JSON.parse(fs.readFileSync(path.resolve(__dirname, "src/icons.json"), "utf8"));
 
 // Copying any registered icons over from the node_modules directory to the build dir
 const defaultVariants = iconConfig.metadata["default-variants"]?.google || [];

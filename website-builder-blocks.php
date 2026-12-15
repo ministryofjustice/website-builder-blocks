@@ -178,7 +178,7 @@ function wb_blocks_localize_icon_data()
 	}, $icon_directories);
 	$icons = [];
 	$icon_dir = plugins_url("build/material-icons/", __FILE__);
-	$icon_control_file = plugin_dir_path(__FILE__) . "assets/icons/icons.json";
+	$icon_control_file = plugin_dir_path(__FILE__) . "src/icons.json";
 	$icon_control = json_decode(file_get_contents($icon_control_file), true);
 	$old_icon_dir = plugins_url("assets/icons", __FILE__);
 	$icon_style_choices = [["Outlined", "outlined"], ["Rounded", "round"], ["Sharp", "sharp"], ["Two-tone", "twotone"]];
