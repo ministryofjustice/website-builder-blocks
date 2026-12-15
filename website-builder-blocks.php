@@ -139,6 +139,10 @@ function wb_blocks_register_blocks()
 		"render_callback" => "wb_blocks_render_callback_allowed_third_party_embed",
 	]);
 
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item", [
+		"render_callback" => "render_callback_featured_item_block",
+	]);
+
 	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/filterable-listing", [
 		"render_callback" => "wb_blocks_render_callback_filterable_listing_block",
 	]);

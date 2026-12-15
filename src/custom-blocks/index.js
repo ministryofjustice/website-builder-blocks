@@ -3,6 +3,7 @@
  */
 
 import "./accordion";
+import "./featured-item";
 import "./filterable-listing";
 import "./icon";
 import "./hmg-svg";
