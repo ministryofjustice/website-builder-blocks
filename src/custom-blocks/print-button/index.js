@@ -18,6 +18,7 @@ import { ToggleControl, RadioControl, PanelBody, PanelRow, RangeControl, TextCon
 import { Fragment } from "@wordpress/element";
 
 import metadata from "./block.json";
+import { getBlockIcons } from "../../icons/icons";
 
 const iconRootDirectory = IconData.rootDirectory;
 
@@ -26,7 +27,7 @@ const iconRootDirectory = IconData.rootDirectory;
  * We then present them as the options to the editor
  */
 const iconControl = IconData.control;
-const iconStyles = iconControl["extra-icons"]["print-button"];
+const iconStyles = getBlockIcons("print-button", iconControl);
 const iconPathSuffix = ".svg";
 
 registerBlockType(metadata.name, {

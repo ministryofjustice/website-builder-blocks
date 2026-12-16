@@ -4,15 +4,15 @@
 		"description": "List of the icons which are selectable in the icon block",
 		"version": "1.0.0",
 		"default-variants": {
-			"google":["filled", "outlined", "round"]
+			"google": ["filled", "outlined", "round"]
 		},
 		"variant-info": {
 			"google": {
-				"filled":"filled",
-				"outlined":"outlined",
-				"round":"rounded",
-				"sharp":"squared",
-				"two-tone":"two-tone"
+				"filled": "filled",
+				"outlined": "outlined",
+				"round": "rounded",
+				"sharp": "squared",
+				"two-tone": "two-tone"
 			}
 		}
 	},
@@ -96,7 +96,7 @@
 				"name": "Organization chart",
 				"icon": "account_tree",
 				"source": "google",
-				"keywords": ["network","hierarchy","structure","account tree","network"]
+				"keywords": ["network", "hierarchy", "structure", "account tree", "network"]
 			},
 			{
 				"name": "Chat",
@@ -223,7 +223,10 @@
 				"name": "Printer",
 				"icon": "print",
 				"source": "google",
-				"keywords": ["print", "document"]
+				"keywords": ["print", "document"],
+				"other-blocks": {
+					"print-button": ["filled", "outlined", "sharp", "two-tone"]
+				}
 			}
 		],
 		"Government": [
@@ -239,73 +242,216 @@
 				"source": "here",
 				"keywords": ["government", "arms", "hmg", "royal"]
 			}
-		]
-	},
-	"extra-icons": {
-		"description":"Icons used in other blocks, but not the core icon block",
-		"button-left": [
-			"filled/arrow_back",
-			"filled/chevron_left",
-			"filled/west",
-			"filled/arrow_back_ios"
 		],
-		"button-right": [
-			"filled/arrow_forward",
-			"filled/chevron_right",
-			"filled/east",
-			"filled/arrow_forward_ios"
-		],
-		"button": [
-			"filled/start",
-			"filled/label_important",
-			"filled/play_arrow",
-			"filled/check",
-			"filled/check_circle",
-			"outlined/check_circle",
-			"filled/info",
-			"outlined/info",
-			"filled/help",
-			"filled/help_outline",
-			"filled/error",
-			"filled/error_outline",
-			"filled/star_rate",
-			"outlined/star_rate"
-		],
-		"list": [
-			"filled/remove",
-			"filled/check",
-			"filled/check_circle",
-			"outlined/check_circle",
-			"filled/info",
-			"outlined/info",
-			"filled/help",
-			"filled/help_outline",
-			"filled/error",
-			"filled/error_outline",
-			"filled/star_rate",
-			"outlined/star_rate",
-			"filled/chevron_right",
-			"filled/play_arrow",
-			"filled/label_important",
-			"filled/arrow_right_alt"
-		],
-		"print-button": [
-			"filled/print",
-			"outlined/print",
-			"sharp/print",
-			"two-tone/print"
-		],
-		"filterable-listing-left":[
-			"filled/arrow_back",
-			"filled/chevron_left",
-			"filled/west",
-			"filled/arrow_back_ios"
-		],
-		"filterable-listing-right":[
-			"filled/arrow_forward",
-			"filled/chevron_right",
-			"filled/east",
-			"filled/arrow_forward_ios"
+		"Other block icons": [
+			{
+				"name": "Arrow back",
+				"icon": "arrow_back",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-left": ["filled"],
+					"filterable-listing-left": ["filled"]
+				}
+			},
+			{
+				"name": "Chevron left",
+				"icon": "chevron_left",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-left": ["filled"],
+					"filterable-listing-left": ["filled"]
+				}
+			},
+			{
+				"name": "West",
+				"icon": "west",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-left": ["filled"],
+					"filterable-listing-left": ["filled"]
+				}
+			},
+			{
+				"name": "Arrow back iOS",
+				"icon": "arrow_back_ios",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-left": ["filled"],
+					"filterable-listing-left": ["filled"]
+				}
+			},
+			{
+				"name": "Arrow forward",
+				"icon": "arrow_forward",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-right": ["filled"],
+					"filterable-listing-right": ["filled"]
+				}
+			},
+			{
+				"name": "Chevron right",
+				"icon": "chevron_right",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-right": ["filled"],
+					"list": ["filled"],
+					"filterable-listing-right": ["filled"]
+				}
+			},
+			{
+				"name": "East",
+				"icon": "east",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-right": ["filled"],
+					"filterable-listing-right": ["filled"]
+				}
+			},
+			{
+				"name": "Arrow forward iOS",
+				"icon": "arrow_forward_ios",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button-right": ["filled"],
+					"filterable-listing-right": ["filled"]
+				}
+			},
+			{
+				"name": "Start",
+				"icon": "start",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"]
+				}
+			},
+			{
+				"name": "Important label",
+				"icon": "label_important",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Play arrow",
+				"icon": "play_arrow",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Check",
+				"icon": "check",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Check circle",
+				"icon": "check_circle",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled", "outlined"],
+					"list": ["filled", "outlined"]
+				}
+			},
+			{
+				"name": "Information",
+				"icon": "info",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled", "outlined"],
+					"list": ["filled", "outlined"]
+				}
+			},
+			{
+				"name": "Help",
+				"icon": "help",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Help outline",
+				"icon": "help_outline",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Error",
+				"icon": "error",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Error outline",
+				"icon": "error_outline",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled"],
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Star",
+				"icon": "star_rate",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"button": ["filled", "outlined"],
+					"list": ["filled", "outlined"]
+				}
+			},
+			{
+				"name": "Remove",
+				"icon": "remove",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"list": ["filled"]
+				}
+			},
+			{
+				"name": "Arrow right alternate",
+				"icon": "arrow_right_alt",
+				"variants": [],
+				"source": "google",
+				"other-blocks": {
+					"list": ["filled"]
+				}
+			}
 		]
 	}
 }

@@ -14,6 +14,7 @@ import { Fragment, useEffect } from "@wordpress/element";
 import ReactSelect from "react-select";
 import PreviewAuto from "./preview-auto.js";
 import PreviewFilter from "./preview-filter.js";
+import { getBlockIcons } from "../../icons/icons.js";
 
 const d = new Date();
 
@@ -25,8 +26,12 @@ const noItemSelectedText = "No item selected"; // Text in editor to shew that no
  */
 const iconRootDirectory = IconData.rootDirectory;
 const iconControl = IconData.control;
-const allowedArrowsLeft = [""].concat(iconControl["extra-icons"]["filterable-listing-left"]);
-const allowedArrowsRight = [""].concat(iconControl["extra-icons"]["filterable-listing-right"]);
+
+const leftIcons = getBlockIcons("filterable-listing-left", iconControl);
+const rightIcons = getBlockIcons("filterable-listing-right", iconControl);
+
+const allowedArrowsLeft = [""].concat(leftIcons);
+const allowedArrowsRight = [""].concat(rightIcons);
 const iconPathSuffix = ".svg";
 
 export default function filterableListingEdit({ attributes, setAttributes }) {

@@ -8,6 +8,7 @@ import { createHigherOrderComponent } from "@wordpress/compose";
 import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/block-editor";
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
+import { getBlockIcons } from "../../icons/icons";
 
 /**
  * List custon bullet icons
@@ -15,7 +16,7 @@ import classnames from "classnames";
  */
 const iconRootDirectory = IconData.rootDirectory;
 const iconControl = IconData.control;
-const allowedIcons = iconControl["extra-icons"]["list"];
+const allowedIcons = getBlockIcons("list", iconControl);
 const iconPathSuffix = ".svg";
 
 registerBlockStyle("core/list", {

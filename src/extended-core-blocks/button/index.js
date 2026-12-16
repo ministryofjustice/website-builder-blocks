@@ -7,15 +7,16 @@ import { createHigherOrderComponent } from "@wordpress/compose";
 import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/block-editor";
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
+import { getBlockIcons } from "../../icons/icons";
 
 /**
  * We get the approved button icons from the control file
  */
 const iconRootDirectory = IconData.rootDirectory;
 const iconControl = IconData.control;
-const allowedArrowsLeft = iconControl["extra-icons"]["button-left"];
-const allowedArrowsRight = iconControl["extra-icons"]["button-right"];
-const allowedIcons = iconControl["extra-icons"]["button"];
+const allowedArrowsLeft = getBlockIcons("button-left", iconControl);
+const allowedArrowsRight = getBlockIcons("button-right", iconControl);
+const allowedIcons = getBlockIcons("button", iconControl);
 const iconPathSuffix = ".svg";
 
 wp.hooks.addFilter("blocks.registerBlockType", "wb-blocks/button-custom-arrow-attribute", function (settings, name) {
