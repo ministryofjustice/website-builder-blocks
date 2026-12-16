@@ -7,38 +7,17 @@ import { createHigherOrderComponent } from "@wordpress/compose";
 import { InspectorControls, useSettings, PanelColorSettings } from "@wordpress/block-editor";
 import { PanelBody, SelectControl } from "@wordpress/components";
 import classnames from "classnames";
+import { getBlockIcons } from "../../icons/icons";
 
-const iconRootDirectory = IconData.rootDirectory + "/";
-const iconPathSuffix = "/materialicons/24px.svg";
-// These two arrays should to be in synch
-const allowedArrowsLeft = [
-	"hardware/keyboard_arrow_left",
-	"navigation/arrow_back",
-	"navigation/chevron_left",
-	"navigation/arrow_back_ios",
-];
-const allowedArrowsRight = [
-	"hardware/keyboard_arrow_right",
-	"navigation/arrow_forward",
-	"navigation/chevron_right",
-	"navigation/arrow_forward_ios",
-];
-const allowedIcons = [
-	"action/arrow_right_alt",
-	"av/play_arrow",
-	"navigation/check",
-	"action/check_circle",
-	"action/check_circle_outline",
-	"action/info",
-	"action/info_outline",
-	"action/help",
-	"action/help_outline",
-	"alert/error",
-	"alert/error_outline",
-	"toggle/star",
-	"action/label_important",
-	"action/label_important_outline",
-];
+/**
+ * We get the approved button icons from the control file
+ */
+const iconRootDirectory = IconData.rootDirectory;
+const iconControl = IconData.control;
+const allowedArrowsLeft = getBlockIcons("button-left", iconControl);
+const allowedArrowsRight = getBlockIcons("button-right", iconControl);
+const allowedIcons = getBlockIcons("button", iconControl);
+const iconPathSuffix = ".svg";
 
 wp.hooks.addFilter("blocks.registerBlockType", "wb-blocks/button-custom-arrow-attribute", function (settings, name) {
 	if (name !== "core/button") return settings;
@@ -340,4 +319,3 @@ const saveArrow = (props, blockType, attributes) => {
 	return props;
 };
 wp.hooks.addFilter("blocks.getSaveContent.extraProps", "wb-blocks/save-custom-arrow", saveArrow);
-/**/

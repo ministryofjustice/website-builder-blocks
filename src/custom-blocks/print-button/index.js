@@ -18,16 +18,17 @@ import { ToggleControl, RadioControl, PanelBody, PanelRow, RangeControl, TextCon
 import { Fragment } from "@wordpress/element";
 
 import metadata from "./block.json";
+import { getBlockIcons } from "../../icons/icons";
 
-const iconRootDirectory = IconData.rootDirectory + "/action/print/";
-const iconPathSuffix = "/24px.svg";
-const iconStyles = [
-	"materialicons",
-	"materialiconsoutlined",
-	"materialiconsround",
-	"materialiconssharp",
-	"materialiconstwotone",
-];
+const iconRootDirectory = IconData.rootDirectory;
+
+/**
+ * We get the approved print icons from the control file
+ * We then present them as the options to the editor
+ */
+const iconControl = IconData.control;
+const iconStyles = getBlockIcons("print-button", iconControl);
+const iconPathSuffix = ".svg";
 
 registerBlockType(metadata.name, {
 	// block.json is the single source of truth for attributes, with one
@@ -87,7 +88,7 @@ registerBlockType(metadata.name, {
 
 		const chooseIconStyle = iconStyle => {
 			setAttributes({
-				buttonIconStyle: buttonIconStyle === iconStyle ? "materialicons" : iconStyle, //toggle
+				buttonIconStyle: buttonIconStyle === iconStyle ? "filled/print" : iconStyle, //toggle
 			});
 		};
 

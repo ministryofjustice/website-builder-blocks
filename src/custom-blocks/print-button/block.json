@@ -28,7 +28,7 @@
 		},
 		"buttonIconStyle": {
 			"type": "string",
-			"default": "materialicons"
+			"default": "filled/print"
 		},
 		"buttonIconSize": {
 			"type": "number",

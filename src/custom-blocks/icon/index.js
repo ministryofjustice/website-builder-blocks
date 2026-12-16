@@ -12,7 +12,7 @@ import { Fragment, useState } from "@wordpress/element";
 
 import metadata from "./block.json";
 
-const iconRootDirectory = IconData.rootDirectory + "/";
+const iconRootDirectory = IconData.oldRootDirectory + "/";
 const iconOptions = IconData.options;
 const iconSuffix = "/materialicons/24px.svg";
 const iconStyleDir = "/materialicons";

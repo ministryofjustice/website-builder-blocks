@@ -14,10 +14,25 @@ import { Fragment, useEffect } from "@wordpress/element";
 import ReactSelect from "react-select";
 import PreviewAuto from "./preview-auto.js";
 import PreviewFilter from "./preview-filter.js";
+import { getBlockIcons } from "../../icons/icons.js";
 
 const d = new Date();
 
 const noItemSelectedText = "No item selected"; // Text in editor to shew that no item will be displayed
+
+/**
+ * Pagination arrow icons
+ * We get the approved pagination arrow icons from the control file
+ */
+const iconRootDirectory = IconData.rootDirectory;
+const iconControl = IconData.control;
+
+const leftIcons = getBlockIcons("filterable-listing-left", iconControl);
+const rightIcons = getBlockIcons("filterable-listing-right", iconControl);
+
+const allowedArrowsLeft = [""].concat(leftIcons);
+const allowedArrowsRight = [""].concat(rightIcons);
+const iconPathSuffix = ".svg";
 
 export default function filterableListingEdit({ attributes, setAttributes }) {
 	const {
@@ -43,17 +58,6 @@ export default function filterableListingEdit({ attributes, setAttributes }) {
 		blockID,
 		variant,
 	} = attributes;
-
-	// Supported arrows for pagination
-	const iconRootDirectory = IconData.rootDirectory + "/";
-	const iconPathSuffix = "/materialicons/24px.svg";
-	const allowedArrowsLeft = ["", "navigation/arrow_back", "navigation/chevron_left", "navigation/arrow_back_ios"];
-	const allowedArrowsRight = [
-		"",
-		"navigation/arrow_forward",
-		"navigation/chevron_right",
-		"navigation/arrow_forward_ios",
-	];
 
 	// apiVersion 3: the wrapper element must carry the props returned by
 	// useBlockProps, and className is no longer read out of attributes here —
