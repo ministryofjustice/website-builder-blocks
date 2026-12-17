@@ -42,6 +42,7 @@ mix_.js(frontendFiles, "frontend.min.js");
 mix_.copy("src/custom-blocks/table-of-contents/frontend.js", "build/custom-blocks/table-of-contents/frontend.js");
 mix_.copyDirectory("src/custom-blocks/hmg-svg/svg", "build/custom-blocks/hmg-svg/svg");
 mix_.copyDirectory("src/extended-core-blocks/icon/custom-icons", "build/custom-icons");
+mix_.copyDirectory("src/icons", "build/icons");
 
 if (mix_.inProduction()) {
 	mix_.version();

@@ -6,7 +6,7 @@ add_action("init", function () {
 	}
 
 	$level = plugin_dir_path(dirname(__FILE__, 3));
-	$icon_control_json = $level . "/src/icons/icon-list.json";
+	$icon_control_json = $level . "/build/icons/icon-list.json";
 	if (!file_exists($icon_control_json)) {
 		error_log("Missing file: $icon_control_json");
 		return;
