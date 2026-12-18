@@ -8,33 +8,37 @@ Block: Featured Item (Gutenberg editor styles)
 @import 'style.scss';
 
 .wbb-featured-item--empty {
-	// show in editor that it will not be rendered in the frontend
+	// Show in editor that it will not be rendered on the frontend.
+	min-height: 12rem;
 	border: 2px dashed #b1b4b6;
-	background-color:#f3f2f1;
-	position:relative;
-	color: #0b0c0c;
+	position: relative;
+	
 	* {
-		filter:grayscale(1);
-	}
-	.wbb-featured-item__image {
-		background-image: linear-gradient(to bottom left, #595959, #000);
-		display: block;
-		img {
-			display:none;
-		}
+		filter: grayscale(1);
 	}
 
-	&:after {
-		content: "Nothing selected"!important;
+	.wbb-featured-item__image-wrapper {
+		background-image: linear-gradient(to bottom left, #595959, #000);
+	}
+
+	.wbb-featured-item__image {
+		display: none;
+	}
+
+	&::after {
+		content: "Nothing selected";
 		position: absolute;
 		color: yellow;
 		font-size: 30px;
 		font-weight: 700;
-		top: 25%;
-		left: 20%;
+		top: 50%;
+		left: 50%;
 		background: darkred;
 		padding: 12px 20px 15px;
-		transform: rotate(-20deg);
+		transform: translate(-50%, -50%) rotate(-20deg);
+		white-space: nowrap;
+		pointer-events: none;
+		z-index: 10;
 	}
 }
 
@@ -42,5 +46,12 @@ Block: Featured Item (Gutenberg editor styles)
 	&--none {
 		//if no image, hide image placeholder
 		display: none;
+	}
+}
+
+.wbb-featured-item__item {
+	> .block-editor-inner-blocks
+	> .block-editor-block-list__layout {
+		display: flow-root;
 	}
 }
