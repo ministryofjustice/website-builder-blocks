@@ -11,24 +11,29 @@
  *
  */
 
-add_action( 'rest_api_init', function () {
+add_action("rest_api_init", function () {
 
-	register_rest_field( 'news', 'post_summary', [
-		'get_callback' => function ( $post ) {
+	$post_types = get_post_types([
+		"show_in_rest" => true,
+		"_builtin"     => false,
+	], "names");
+
+	register_rest_field(array_values($post_types), "post_summary", [
+		"get_callback" => function ($post) {
 			return get_post_meta(
-				$post['id'],
-				'post_summary',
+				$post["id"],
+				"post_summary",
 				true
 			);
 		},
-		'schema' => [
-			'type'     => 'string',
-			'context'  => [ 'view', 'edit' ],
-			'readonly' => true,
+		"schema" => [
+			"type"     => "string",
+			"context"  => ["view", "edit"],
+			"readonly" => true,
 		],
-	] );
+	]);
 
-} );
+});
 
 
 function render_callback_featured_item_block($attributes, $content)
@@ -61,15 +66,15 @@ function render_callback_featured_item_block($attributes, $content)
 	$image_position_class = "";
 	// We need to include the class names in full here so the Tailwind scanner recognises them.
 	if ($attribute_box_imagePos == "left") {
-		$image_position_class = "wbb:md:pr-2 wbb:float-none wbb:md:float-left";
+		$image_position_class = "wbb:md:mr-2 wbb:float-none wbb:md:float-left wbb:md:max-w-[40%]";
 	} elseif ($attribute_box_imagePos == "right") {
-		$image_position_class = "wbb:md:pl-2 wbb:float-none wbb:md:float-right";
+		$image_position_class = "wbb:md:ml-2 wbb:float-none wbb:md:float-right wbb:md:max-w-[40%]";
 	}
 
 	$image_style = "";
 	if ($attribute_box_imageBorderRadius !== "" && $attribute_box_imageBorderRadius !== null) {
 		$corner = esc_attr($attribute_box_imageBorderRadius)."px";
-        $image_style .= "border-radius: $corner";
+		$image_style .= "border-radius: $corner";
 	}
 
 	// Turn on buffering so we can collect all the html markup below and load it via the return
@@ -108,7 +113,7 @@ function render_callback_featured_item_block($attributes, $content)
 				<div class="wbb-featured-item__item">
 					<?php if ($image && $attribute_box_hasImage) { ?>
 					<img
-						class="wbb-featured-item__image wbb:pb-2 <?php echo esc_attr($image_position_class);?>"
+						class="wbb-featured-item__image wbb:mb-2 <?php echo esc_attr($image_position_class);?>"
 						src="<?php echo $image ?>"
 						alt="Cover image for featured item (<?php _e(esc_html($feature_content["title"]));?>)"
 						<?php if (!empty($image_style)) {

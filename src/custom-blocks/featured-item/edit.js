@@ -13,17 +13,12 @@ import {
 	MediaUpload,
 	InspectorControls,
 	useBlockProps,
-	store as blockEditorStore,
 } from '@wordpress/block-editor';
-import { select, useSelect } from '@wordpress/data';
+import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { Fragment } from '@wordpress/element';
 
-const d = new Date();
 const allowedMediaTypes = ['image'];
-const templatefeaturedItemBlock = [
-	[ 'core/heading', { placeholder: 'Add featured item section title' } ]
-];
 const noItemSelectedText = "No item selected"; // Text in editor to shew that no item will be displayed
 
 export default function featuredItemEdit({ attributes, setAttributes} ) {
@@ -65,8 +60,6 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 				const { getEntityRecords } = select(
 					coreStore
 				);
-				const { getSettings } = select( blockEditorStore );
-				const { imageSizes, imageDimensions } = getSettings();
 
 				const posts = getEntityRecords(
 					'postType',
@@ -95,7 +88,7 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 		selectedItem,
 	} = useSelect(
 		( select ) => {
-			if (featuredItemType != "" && featuredItemID && featuredItemID != "0") {
+			if (featuredItemType != "" && featuredItemID && featuredItemID != 0) {
 
 				const { getEntityRecord } = select(
 					coreStore
@@ -114,6 +107,23 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 				};
 			}
 		}
+	);
+
+	const featuredMedia = useSelect(
+		(select) => {
+			const imageID = selectedItem?.featured_media;
+
+			if (!featuredImage || featuredCustomImage || !imageID) {
+				return null;
+			}
+
+			return select(coreStore).getMedia(imageID);
+		},
+		[
+			selectedItem?.featured_media,
+			featuredImage,
+			featuredCustomImage
+		]
 	);
 
 	let itemTypes = [{
@@ -137,7 +147,7 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 	]
 
 	var docList = [
-		{ title: noItemSelectedText, summary: "", date: "date", image: "", imageID: "0"}
+		{ title: noItemSelectedText, summary: "", date: "date", image: "", imageID: 0}
 	];
 
 	if (Array.isArray( allItems )) {
@@ -146,10 +156,12 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 				title: allItems[i]?.title?.rendered,
 				summary: allItems[i]?.post_summary ?? "",
 				date: allItems[i]?.date,
-				imageID: allItems[i]?.featured_media,
-				image: select( 'core' ).getMedia( allItems[i]?.featured_media )?.source_url ?? ''
+				imageID: allItems[i]?.featured_media
 			}
-			docOptions.push({label: allItems[i].title.rendered, value: allItems[i].id});
+			docOptions.push({
+				label: allItems[i].title.rendered,
+				value: allItems[i].id
+			});
 		}
 	}
 
@@ -161,10 +173,12 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 			title: selectedItem?.title?.rendered,
 			summary: selectedItem?.post_summary,
 			date: selectedItem?.date,
-			imageID: selectedItem?.featured_media,
-			image: select( 'core' ).getMedia( selectedItem?.featured_media )?.source_url ?? ''
+			imageID: selectedItem?.featured_media
 		}
-		docOptions.push({label: selectedItem.title.rendered, value: selectedItem.id});
+		docOptions.push({
+			label: selectedItem.title.rendered,
+			value: selectedItem.id
+		});
 	}
 
 	// apiVersion 3: the wrapper element must carry the props returned by
@@ -180,17 +194,23 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 
 	const removeImage = () => {
 		setAttributes({
-			featuredCustomImage: null,
+			featuredCustomImage: "",
 		});
 	};
 
 	const setItemType = newItemType => {
-		setAttributes({ featuredItemType: newItemType });
+		setAttributes({
+			featuredItemType: newItemType,
+			featuredItemID: "0",
+			featuredCustomImage: "",
+		});
 	};
 
 	const setFeaturedItem = newItemID => {
-		setAttributes({ featuredCustomImage: null }); //removes image on doc change
-		setAttributes({ featuredItemID: newItemID });
+		setAttributes({
+			featuredCustomImage: "", //removes image on item change
+			featuredItemID: newItemID,
+		});
 	};
 
 	const setImage = newImage => {
@@ -231,7 +251,7 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 						}
 					/>
 
-					{(docList[featuredItemID] && docList[featuredItemID].image && !featuredCustomImage) && (
+					{(!!docList[featuredItemID]?.imageID && !featuredCustomImage) && (
 						<>
 							<ToggleControl
 								label="Show/hide image"
@@ -243,30 +263,6 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 								checked={ featuredImage }
 								onChange={ setImage }
 							/>
-							{(featuredImage) && 
-								<ToggleGroupControl
-									label="Image position"
-									value={ attributes.featuredImagePosition }
-									onChange={ ( value ) => setAttributes({
-										featuredImagePosition: value
-									}) }
-									isBlock
-									__nextHasNoMarginBottom
-								>
-									<ToggleGroupControlOption
-										value="top"
-										label="Top"
-									/>
-									<ToggleGroupControlOption
-										value="left"
-										label="Left"
-									/>
-									<ToggleGroupControlOption
-										value="right"
-										label="Right"
-									/>
-								</ToggleGroupControl>
-							}
 						</>
 					)}
 
@@ -297,22 +293,15 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 						buttonProps={{
 							className: 'change-image',
 						}}
-						onSelect={
-							(image) => {
-								var imageSizes = image.sizes;
-
-								// determine the image size displayed with fallbacks
-								if (typeof imageSizes.large !== 'undefined') {
-									var imageURL = imageSizes.large.url;
-								} else {
-									var imageURL = imageSizes.full.url;
-								}
-
-								setAttributes({
-									featuredCustomImage: imageURL,
-								})
-							}
-						}
+						onSelect={ (image) => {
+							setAttributes({
+								featuredCustomImage:
+									image.sizes?.large?.url
+									|| image.sizes?.full?.url
+									|| image.url
+									|| "",
+							});
+						} }
 						allowedTypes={ allowedMediaTypes }
 						type="image"
 						value={ featuredCustomImage }
@@ -336,24 +325,48 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<InspectorControls group="styles">
-				<PanelBody
-					title="Image style"
-					initialOpen={ true }
-				>
-					<RangeControl
-						label="Image border radius"
-						value={ attributes.featuredImageBorderRadius }
-						onChange={ ( value ) => setAttributes({
-							featuredImageBorderRadius: value
-						}) }
-						min={ 0 }
-						max={ 50 }
-						step={ 1 }
-						allowReset
-					/>
-				</PanelBody>
-			</InspectorControls>
+			{(featuredCustomImage || (featuredImage && docList[featuredItemID]?.imageID)) && (
+				<InspectorControls group="styles">
+					<PanelBody
+						title="Image style"
+						initialOpen={ true }
+					>
+						<RangeControl
+							label="Image border radius"
+							value={ attributes.featuredImageBorderRadius }
+							onChange={ ( value ) => setAttributes({
+								featuredImageBorderRadius: value
+							}) }
+							min={ 0 }
+							max={ 50 }
+							step={ 1 }
+							allowReset
+						/>
+						<ToggleGroupControl
+							label="Image position"
+							value={ attributes.featuredImagePosition }
+							onChange={ ( value ) => setAttributes({
+								featuredImagePosition: value
+							}) }
+							isBlock
+							__nextHasNoMarginBottom
+						>
+							<ToggleGroupControlOption
+								value="top"
+								label="Top"
+							/>
+							<ToggleGroupControlOption
+								value="left"
+								label="Left"
+							/>
+							<ToggleGroupControlOption
+								value="right"
+								label="Right"
+							/>
+						</ToggleGroupControl>
+					</PanelBody>
+				</InspectorControls>
+			)}
 		</>
 	);
 	if (!Array.isArray( allItems ) && allItems !== false) {
@@ -366,17 +379,17 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 		);
 	} else {
 		// allItems is array or is false (false = no post type selected)
-		let itemTitle, itemDate, itemImage, itemImageID, itemPreviewClass, itemSummary, itemImageExists, imagePos = false;
+		let itemTitle, itemDate, itemImage, itemPreviewClass, itemSummary = false;
 
 		itemPreviewClass = "";
 		if (docList[featuredItemID]) {
 			itemTitle = docList[featuredItemID]?.title;
 			itemSummary = docList[featuredItemID]?.summary;
-			itemDate = datify(docList[featuredItemID]?.date,d);
-			itemImage = docList[featuredItemID]?.image;
-			itemImageID = docList[featuredItemID]?.imageID; // if 0 = no image
-			if (featuredCustomImage) itemImage = featuredCustomImage; // If a custom image has been selected, override the featured image
-			if ((featuredImage && itemImageID) || featuredCustomImage) itemImageExists = true;
+			itemDate = datify(docList[featuredItemID]?.date);
+			itemImage = featuredCustomImage
+				|| featuredMedia?.media_details?.sizes?.large?.source_url
+				|| featuredMedia?.source_url
+				|| "";
 		} else {
 			itemTitle = noItemSelectedText;
 		}
@@ -386,8 +399,16 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 			itemPreviewClass += "wbb-featured-item--empty";
 		}
 
-		if (featuredImagePosition != "top") {
-			imagePos = "wbb:float-" + featuredImagePosition;
+		let imagePos = "";
+
+		switch (featuredImagePosition) {
+			case "left":
+				imagePos = "wbb:float-left wbb:mr-2 wbb:max-w-[40%]";
+				break;
+
+			case "right":
+				imagePos = "wbb:float-right wbb:ml-2 wbb:max-w-[40%]";
+				break;
 		}
 
 		return (
@@ -404,12 +425,12 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 					  * with ::after and inset: 0 on it — so the two rules merge and the
 					  * banner stretches to fill the whole block when selected.
 					  */ }
-					<div className={`wbb-featured-item ${itemPreviewClass}`}>
-						{(featuredImage) && 
+					<div className={`wbb-featured-item__item ${itemPreviewClass}`}>
+						{(itemImage && (featuredImage || featuredCustomImage)) &&
 							<img
-								class={`wbb-featured-item__image wbb:pr-2 wbb:pb-2 ${imagePos}`}
+								className={`wbb-featured-item__image wbb:mb-2 ${imagePos}`}
 								src={itemImage}
-								alt="Cover image for featured item"
+								alt={ featuredCustomImage ? "" : (featuredMedia?.alt_text ?? "") }
 								style={{
 									borderRadius: featuredImageBorderRadius !== undefined
 										? `${featuredImageBorderRadius}px`
@@ -423,15 +444,21 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 									{ itemTitle }
 								</a>
 							</div>
-							<p className="" >
-								{ itemSummary }
-							</p>
-							<p className="wbb-featured-item__date" >
-								{featuredItemHasDate && itemDate}
-							</p>
-							<a href="#" className="" >
-								{ featuredLinkText }
-							</a>
+							{itemSummary && (
+								<p>
+									{ itemSummary }
+								</p>
+							)}
+							{featuredItemHasDate && itemDate && (
+								<p className="wbb-featured-item__date" >
+									{itemDate}
+								</p>
+							)}
+							{featuredLinkText?.trim() && (
+								<a href="#">
+									{ featuredLinkText }
+								</a>
+							)}
 						</div>
 					</div>
 				</div>
@@ -441,33 +468,16 @@ export default function featuredItemEdit({ attributes, setAttributes} ) {
 }
 
 
-function datify(x,d) {
-	if (!x) return "Date";
+function datify(value) {
+    if (!value) return "Date";
 
-	var month = new Array();
-	month[1] = "January";
-	month[2] = "February";
-	month[3] = "March";
-	month[4] = "April";
-	month[5] = "May";
-	month[6] = "June";
-	month[7] = "July";
-	month[8] = "August";
-	month[9] = "September";
-	month[10] = "October";
-	month[11] = "November";
-	month[12] = "December";
+    const date = new Date(value);
 
-	var x = x.split("-");
+    if (Number.isNaN(date.getTime())) return "Date";
 
-	if (x.length != 3) {
-	//wrong format, return today
-	return d.toLocaleString('en-GB', {day: '2-digit', month: 'long' });
-	}
-
-	var day = x[2].substring(0, 2);
-	var month = " " + month[parseInt(x[1])];
-	var year = " " + x[0];
-
-	return day + month + year;
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+    });
 }

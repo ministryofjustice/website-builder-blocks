@@ -19,6 +19,11 @@ Block: Featured Item (Frontend styles)
 		margin:auto;
 	}
 }
+@media (prefers-reduced-motion: reduce) {
+    .wbb-spinner {
+        animation: none;
+    }
+}
 @-webkit-keyframes spin {
 	0% { -webkit-transform: rotate(0deg); }
 	100% { -webkit-transform: rotate(360deg); }
@@ -28,20 +33,22 @@ Block: Featured Item (Frontend styles)
 	100% { transform: rotate(360deg); }
 }
 .wbb-featured-item {
-	padding-right: var(--prose-max-width-padding);
+	padding-right: var(--prose-max-width-padding, 0px);
 
-	&__image {
-		background-repeat: no-repeat;
-		height:230px;
-		min-height:0.3vw;
-		display: flex;
-		overflow: hidden;
-		background-size: contain;
-		background-position-y: center;
-		border-radius: var(--site-radius-restricted, "0");
+	&__item {
+		display: flow-root;
 	}
 
-	&-hide-date .wbb-featured-item__date {
-		display:none;
-	}
+    &__image {
+        display: block;
+        height: 230px;
+        max-width: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: var(--site-radius-restricted, 0px);
+    }
+
+    &-hide-date .wbb-featured-item__date {
+        display: none;
+    }
 }
