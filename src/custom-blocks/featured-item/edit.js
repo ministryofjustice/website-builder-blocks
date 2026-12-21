@@ -15,11 +15,11 @@ const ALLOWED_BLOCKS = [
 ];
 
 const TEMPLATE = [
+	["wb-blocks/featured-item-image"],
 	["wb-blocks/featured-item-title"],
 	["wb-blocks/featured-item-summary"],
 	["wb-blocks/featured-item-date"],
 	["wb-blocks/featured-item-link"],
-	["wb-blocks/featured-item-image"],
 ];
 
 export default function featuredItemEdit({ attributes, setAttributes }) {
