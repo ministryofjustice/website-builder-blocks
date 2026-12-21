@@ -128,7 +128,7 @@ export default function featuredItemEdit({ attributes, setAttributes }) {
 
 				{isEmpty && <p className="wbb-featured-item__placeholder">Select a featured item from the block settings.</p>}
 
-				<div className={`wbb-featured-item__item${isEmpty ? " wbb-featured-item--empty" : ""}`}>
+				<div className={`wbb-featured-item__item ${isEmpty ? "wbb-featured-item--empty" : ""}`}>
 					<InnerBlocks allowedBlocks={ALLOWED_BLOCKS} template={TEMPLATE} templateLock={false} />
 				</div>
 			</div>
