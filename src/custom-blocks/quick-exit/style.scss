@@ -39,6 +39,7 @@ Block: Quick Exit Button (Frontend styles)
 	padding: var(--quick-exit-padding-y) 20px;
 	background-color: var(--colour-error, #c10007);
 	color: var(--colour-page-background, #ffffff);
+	box-shadow: 0 0 0 0.15rem var(--colour-page-background, #ffffff);
 	font-weight: 700;
 	text-align: center;
 	text-decoration: none;
@@ -55,9 +56,13 @@ Block: Quick Exit Button (Frontend styles)
 	}
 
 	&:focus-visible {
+		box-shadow: 0 0 0 0.15rem var(--colour-focus-outline, #000000);
+	}
+
+	&:focus-visible {
 		color: var(--colour-focus-text, #000000);
 		background-color: var(--colour-focus-background, #ffdd00);
-		box-shadow: 0 0 0 0.15em var(--colour-focus-outline, #000000);
+		box-shadow: 0 0 0 0.15rem var(--colour-focus-outline, #000000);
 	}
 
 	// Visually replace the help text with the indicators.
