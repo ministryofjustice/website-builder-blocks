@@ -1,6 +1,7 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import { useSelect } from "@wordpress/data";
 import { store as coreStore } from "@wordpress/core-data";
+import { Placeholder } from "@wordpress/components";
 
 export default function featuredItemSummaryEdit({ context }) {
 	const postID = Number(context["wb-blocks/featuredItemID"]);
@@ -21,5 +22,17 @@ export default function featuredItemSummaryEdit({ context }) {
 		className: "wbb-featured-item__summary",
 	});
 
-	return <p {...blockProps}>{selectedItem?.post_summary || "No summary available"}</p>;
+	return (
+		<div {...blockProps}>
+			{selectedItem?.post_summary?.trim() ? (
+				<p>{selectedItem.post_summary}</p>
+			) : (
+				<Placeholder
+					icon="text"
+					label="Featured Item Summary"
+					instructions="No summary currently available for the selected item.  If one is added later, it shall appear here."
+				/>
+			)}
+		</div>
+	);
 }
