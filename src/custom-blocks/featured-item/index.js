@@ -5,12 +5,12 @@
  * block.json and is registered server-side from mojblocks.php. This file only
  * supplies the editor behaviour and the block styles.
  */
-import { registerBlockType } from '@wordpress/blocks';
-import { __ } from '@wordpress/i18n';
-import { InnerBlocks } from '@wordpress/block-editor';
+import { registerBlockType } from "@wordpress/blocks";
+import { __ } from "@wordpress/i18n";
+import { InnerBlocks } from "@wordpress/block-editor";
 
-import edit from './edit';
-import metadata from './block.json';
+import edit from "./edit";
+import metadata from "./block.json";
 
 // Register child blocks.
 import "./children/title";

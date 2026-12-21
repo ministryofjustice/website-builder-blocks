@@ -5,18 +5,18 @@ Block: Featured Item (Frontend styles)
 
 **********************************************************************************************/
 .wbb-spinner {
-	border: 18px solid #DEE0E2;
+	border: 18px solid #dee0e2;
 	border-radius: 50%;
-	border-top-color: #B10e5e;
+	border-top-color: #b10e5e;
 	width: 80px;
 	height: 80px;
 	-webkit-animation: spin 2s linear infinite;
 	animation: spin 2s linear infinite;
-	margin:auto;
+	margin: auto;
 
 	&-text {
-		text-align:center;
-		margin:auto;
+		text-align: center;
+		margin: auto;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -25,12 +25,20 @@ Block: Featured Item (Frontend styles)
 	}
 }
 @-webkit-keyframes spin {
-	0% { -webkit-transform: rotate(0deg); }
-	100% { -webkit-transform: rotate(360deg); }
+	0% {
+		-webkit-transform: rotate(0deg);
+	}
+	100% {
+		-webkit-transform: rotate(360deg);
+	}
 }
 @keyframes spin {
-	0% { transform: rotate(0deg); }
-	100% { transform: rotate(360deg); }
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
 }
 .wbb-featured-item {
 	padding-right: var(--prose-max-width-padding, 0px);

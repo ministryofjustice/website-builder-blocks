@@ -9,10 +9,7 @@
 	"textdomain": "wb_blocks",
 	"editorScript": "wb-blocks-editor-script",
 	"parent": ["wb-blocks/featured-item"],
-	"usesContext": [
-		"wb-blocks/featuredItemID",
-		"wb-blocks/featuredItemType"
-	],
+	"usesContext": ["wb-blocks/featuredItemID", "wb-blocks/featuredItemType"],
 	"supports": {
 		"html": false,
 		"color": {

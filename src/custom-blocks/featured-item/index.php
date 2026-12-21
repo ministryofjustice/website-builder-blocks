@@ -22,18 +22,16 @@ foreach (glob(__DIR__ . "/children/*/index.php") as $child_file) {
  * Expose post summaries through the REST API.
  */
 add_action("rest_api_init", function () {
-
-	$post_types = get_post_types([
-		"show_in_rest" => true,
-	], "names");
+	$post_types = get_post_types(
+		[
+			"show_in_rest" => true,
+		],
+		"names",
+	);
 
 	register_rest_field(array_values($post_types), "post_summary", [
 		"get_callback" => function ($post) {
-			return get_post_meta(
-				$post["id"],
-				"post_summary",
-				true
-			);
+			return get_post_meta($post["id"], "post_summary", true);
 		},
 		"schema" => [
 			"type" => "string",
@@ -41,7 +39,6 @@ add_action("rest_api_init", function () {
 			"readonly" => true,
 		],
 	]);
-
 });
 
 /**
@@ -52,11 +49,7 @@ function render_callback_featured_item_block($attributes, $content)
 	$postID = absint($attributes["featuredItemID"] ?? 0);
 	$postType = $attributes["featuredItemType"] ?? "";
 
-	if (
-		!$postID ||
-		get_post_type($postID) !== $postType ||
-		get_post_status($postID) !== "publish"
-	) {
+	if (!$postID || get_post_type($postID) !== $postType || get_post_status($postID) !== "publish") {
 		return "";
 	}
 
@@ -73,7 +66,5 @@ function render_callback_featured_item_block($attributes, $content)
 		</div>
 	</div>
 
-	<?php
-
-	return ob_get_clean();
+	<?php return ob_get_clean();
 }

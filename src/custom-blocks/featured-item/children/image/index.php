@@ -4,28 +4,17 @@
  * Featured Item Image.
  */
 
-function render_callback_featured_item_image_block(
-	$attributes,
-	$content,
-	$block
-) {
-	$postID = absint(
-		$block->context["wb-blocks/featuredItemID"] ?? 0
-	);
+function render_callback_featured_item_image_block($attributes, $content, $block)
+{
+	$postID = absint($block->context["wb-blocks/featuredItemID"] ?? 0);
 
 	$postType = $block->context["wb-blocks/featuredItemType"] ?? "";
 
-	if (
-		!$postID ||
-		get_post_type($postID) !== $postType ||
-		get_post_status($postID) !== "publish"
-	) {
+	if (!$postID || get_post_type($postID) !== $postType || get_post_status($postID) !== "publish") {
 		return "";
 	}
 
-	$customImageID = absint(
-		$attributes["featuredCustomImageID"] ?? 0
-	);
+	$customImageID = absint($attributes["featuredCustomImageID"] ?? 0);
 
 	$imageID = $customImageID ?: get_post_thumbnail_id($postID);
 
@@ -60,16 +49,10 @@ function render_callback_featured_item_image_block(
 	];
 
 	if ($imageBorderRadius !== null) {
-		$image_attributes["style"] =
-			"border-radius: " . $imageBorderRadius . "px;";
+		$image_attributes["style"] = "border-radius: " . $imageBorderRadius . "px;";
 	}
 
-	$image = wp_get_attachment_image(
-		$imageID,
-		"large",
-		false,
-		$image_attributes
-	);
+	$image = wp_get_attachment_image($imageID, "large", false, $image_attributes);
 
 	if (!$image) {
 		return "";
@@ -82,7 +65,5 @@ function render_callback_featured_item_image_block(
 		<?php echo $image; ?>
 	</div>
 
-	<?php
-
-	return ob_get_clean();
+	<?php return ob_get_clean();
 }

@@ -1,13 +1,6 @@
-import {
-	useBlockProps,
-	RichText,
-} from "@wordpress/block-editor";
+import { useBlockProps, RichText } from "@wordpress/block-editor";
 
-export default function featuredItemLinkEdit({
-	attributes,
-	setAttributes
-}) {
-
+export default function featuredItemLinkEdit({ attributes, setAttributes }) {
 	const { featuredLinkText } = attributes;
 
 	const blockProps = useBlockProps({
@@ -15,18 +8,17 @@ export default function featuredItemLinkEdit({
 	});
 
 	return (
-		<div { ...blockProps }>
+		<div {...blockProps}>
 			<RichText
 				tagName="a"
-				value={ featuredLinkText }
-				onChange={ (value) => setAttributes({
-					featuredLinkText: value,
-				}) }
+				value={featuredLinkText}
+				onChange={value =>
+					setAttributes({
+						featuredLinkText: value,
+					})
+				}
 				placeholder="Add link text"
-				allowedFormats={[
-					"core/bold",
-					"core/italic",
-				]}
+				allowedFormats={["core/bold", "core/italic"]}
 			/>
 		</div>
 	);

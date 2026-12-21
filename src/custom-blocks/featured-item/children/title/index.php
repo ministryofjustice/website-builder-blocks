@@ -6,28 +6,18 @@
  * Dynamic frontend rendering.
  */
 
-function render_callback_featured_item_title_block(
-	$attributes,
-	$content,
-	$block
-) {
-
-	$postID = absint(
-		$block->context["wb-blocks/featuredItemID"] ?? 0
-	);
+function render_callback_featured_item_title_block($attributes, $content, $block)
+{
+	$postID = absint($block->context["wb-blocks/featuredItemID"] ?? 0);
 
 	$postType = $block->context["wb-blocks/featuredItemType"] ?? "";
 
-	if (
-		!$postID ||
-		get_post_type($postID) !== $postType ||
-		get_post_status($postID) !== "publish"
-	) {
+	if (!$postID || get_post_type($postID) !== $postType || get_post_status($postID) !== "publish") {
 		return "";
 	}
 
 	$wrapper_attributes = get_block_wrapper_attributes([
-		"class" => "wbb-featured-item__title"
+		"class" => "wbb-featured-item__title",
 	]);
 
 	ob_start();
@@ -42,7 +32,5 @@ function render_callback_featured_item_title_block(
 		</a>
 	</div>
 
-	<?php
-
-	return ob_get_clean();
+	<?php return ob_get_clean();
 }

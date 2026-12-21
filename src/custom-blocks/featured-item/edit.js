@@ -1,13 +1,6 @@
-import {
-	PanelBody,
-	SelectControl,
-} from "@wordpress/components";
+import { PanelBody, SelectControl } from "@wordpress/components";
 
-import {
-	InspectorControls,
-	InnerBlocks,
-	useBlockProps,
-} from "@wordpress/block-editor";
+import { InspectorControls, InnerBlocks, useBlockProps } from "@wordpress/block-editor";
 
 import { useSelect } from "@wordpress/data";
 import { store as coreStore } from "@wordpress/core-data";
@@ -30,24 +23,15 @@ const TEMPLATE = [
 ];
 
 export default function featuredItemEdit({ attributes, setAttributes }) {
-
-	const {
-		featuredItemType,
-		featuredItemID,
-	} = attributes;
+	const { featuredItemType, featuredItemID } = attributes;
 
 	const blockProps = useBlockProps({
 		className: "wbb-featured-item",
 	});
 
 	const { allPostTypes, allItems, selectedItem } = useSelect(
-		(select) => {
-
-			const {
-				getPostTypes,
-				getEntityRecords,
-				getEntityRecord,
-			} = select(coreStore);
+		select => {
+			const { getPostTypes, getEntityRecords, getEntityRecord } = select(coreStore);
 
 			return {
 				allPostTypes: getPostTypes({
@@ -55,38 +39,26 @@ export default function featuredItemEdit({ attributes, setAttributes }) {
 				}),
 
 				allItems: featuredItemType
-					? getEntityRecords(
-						"postType",
-						featuredItemType,
-						{
+					? getEntityRecords("postType", featuredItemType, {
 							per_page: 24,
 							status: "publish",
-						}
-					)
+						})
 					: [],
 
-				selectedItem: featuredItemType && Number(featuredItemID)
-					? getEntityRecord(
-						"postType",
-						featuredItemType,
-						Number(featuredItemID)
-					)
-					: null,
+				selectedItem:
+					featuredItemType && Number(featuredItemID)
+						? getEntityRecord("postType", featuredItemType, Number(featuredItemID))
+						: null,
 			};
 		},
-		[featuredItemType, featuredItemID]
+		[featuredItemType, featuredItemID],
 	);
 
-	const itemTypes = [
-		{ label: "-", value: "" },
-	];
+	const itemTypes = [{ label: "-", value: "" }];
 
 	if (Array.isArray(allPostTypes)) {
-		allPostTypes.forEach((postType) => {
-			if (
-				postType.viewable &&
-				!["post", "page", "attachment"].includes(postType.slug)
-			) {
+		allPostTypes.forEach(postType => {
+			if (postType.viewable && !["post", "page", "attachment"].includes(postType.slug)) {
 				itemTypes.push({
 					label: postType.name,
 					value: postType.slug,
@@ -95,12 +67,10 @@ export default function featuredItemEdit({ attributes, setAttributes }) {
 		});
 	}
 
-	const docOptions = [
-		{ label: "None", value: "0" },
-	];
+	const docOptions = [{ label: "None", value: "0" }];
 
 	if (Array.isArray(allItems)) {
-		allItems.forEach((item) => {
+		allItems.forEach(item => {
 			docOptions.push({
 				label: decodeEntities(item.title.rendered),
 				value: String(item.id),
@@ -109,12 +79,7 @@ export default function featuredItemEdit({ attributes, setAttributes }) {
 	}
 
 	// Include the saved item if it falls outside the 24 most recent posts.
-	if (
-		selectedItem?.id &&
-		!docOptions.some(
-			(option) => option.value === String(selectedItem.id)
-		)
-	) {
+	if (selectedItem?.id && !docOptions.some(option => option.value === String(selectedItem.id))) {
 		docOptions.push({
 			label: decodeEntities(selectedItem.title.rendered),
 			value: String(selectedItem.id),
@@ -125,53 +90,46 @@ export default function featuredItemEdit({ attributes, setAttributes }) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody
-					title="Featured Item settings"
-					initialOpen={ true }
-				>
+				<PanelBody title="Featured Item settings" initialOpen={true}>
 					<SelectControl
 						label="Select item type"
-						value={ featuredItemType }
-						options={ itemTypes }
-						onChange={ (value) => setAttributes({
-							featuredItemType: value,
-							featuredItemID: "0",
-						}) }
+						value={featuredItemType}
+						options={itemTypes}
+						onChange={value =>
+							setAttributes({
+								featuredItemType: value,
+								featuredItemID: "0",
+							})
+						}
 					/>
 
 					<SelectControl
 						label="Select item"
-						value={ featuredItemID }
-						options={ docOptions }
-						disabled={ !featuredItemType || isLoading }
-						help={ isLoading ? "Loading items…" : undefined }
-						onChange={ (value) => setAttributes({
-							featuredItemID: value,
-						}) }
+						value={featuredItemID}
+						options={docOptions}
+						disabled={!featuredItemType || isLoading}
+						help={isLoading ? "Loading items…" : undefined}
+						onChange={value =>
+							setAttributes({
+								featuredItemID: value,
+							})
+						}
 					/>
 				</PanelBody>
 			</InspectorControls>
 
-			<div { ...blockProps }>
-				{ isLoading && (
+			<div {...blockProps}>
+				{isLoading && (
 					<div role="status">
 						<div className="wbb-spinner" aria-hidden="true"></div>
 						<div className="wbb-spinner-text">Loading</div>
 					</div>
-				) }
+				)}
 
-				{ isEmpty && (
-					<p className="wbb-featured-item__placeholder">
-						Select a featured item from the block settings.
-					</p>
-				) }
+				{isEmpty && <p className="wbb-featured-item__placeholder">Select a featured item from the block settings.</p>}
 
-				<div className={`wbb-featured-item__item${isEmpty ? " wbb-featured-item--empty" : ""}`}>
-					<InnerBlocks
-						allowedBlocks={ ALLOWED_BLOCKS }
-						template={ TEMPLATE }
-						templateLock={ false }
-					/>
+				<div className={`wbb-featured-item__item${isEmpty ? "wbb-featured-item--empty" : ""}`}>
+					<InnerBlocks allowedBlocks={ALLOWED_BLOCKS} template={TEMPLATE} templateLock={false} />
 				</div>
 			</div>
 		</>

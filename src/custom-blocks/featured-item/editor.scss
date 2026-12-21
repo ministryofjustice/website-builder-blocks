@@ -5,14 +5,14 @@ Block: Featured Item (Gutenberg editor styles)
 
 **********************************************************************************************/
 
-@import 'style.scss';
+@import "style.scss";
 
 .wbb-featured-item--empty {
 	// Show in editor that it will not be rendered on the frontend.
 	min-height: 12rem;
 	border: 2px dashed #b1b4b6;
 	position: relative;
-	
+
 	* {
 		filter: grayscale(1);
 	}
@@ -50,8 +50,7 @@ Block: Featured Item (Gutenberg editor styles)
 }
 
 .wbb-featured-item__item {
-	> .block-editor-inner-blocks
-	> .block-editor-block-list__layout {
+	> .block-editor-inner-blocks > .block-editor-block-list__layout {
 		display: flow-root;
 	}
 }
