@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wb-blocks/featured-item",
+	"title": "Featured Item",
+	"description": "Display featured Item",
+	"category": "wb-blocks",
+	"icon": "id-alt",
+	"keywords": ["featured item"],
+	"textdomain": "wb_blocks",
+	"editorScript": "wb-blocks-editor-script",
+	"providesContext": {
+		"wb-blocks/featuredItemID": "featuredItemID",
+		"wb-blocks/featuredItemType": "featuredItemType"
+	},
+	"attributes": {
+		"featuredItemID": {
+			"type": "string",
+			"default": "0"
+		},
+		"featuredItemType": {
+			"type": "string",
+			"default": ""
+		}
+	}
+}

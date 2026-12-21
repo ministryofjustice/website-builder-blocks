@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wb-blocks/featured-item-date",
+	"title": "Featured Item Date",
+	"description": "Display the publication date of the selected featured item",
+	"category": "wb-blocks",
+	"icon": "calendar",
+	"textdomain": "wb_blocks",
+	"editorScript": "wb-blocks-editor-script",
+	"parent": ["wb-blocks/featured-item"],
+	"usesContext": ["wb-blocks/featuredItemID", "wb-blocks/featuredItemType"],
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": false
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"fontWeight": true,
+			"fontStyle": true,
+			"textDecoration": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	}
+}

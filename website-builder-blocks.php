@@ -139,6 +139,25 @@ function wb_blocks_register_blocks()
 		"render_callback" => "wb_blocks_render_callback_allowed_third_party_embed",
 	]);
 
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item", [
+		"render_callback" => "render_callback_featured_item_block",
+	]);
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item/children/title", [
+		"render_callback" => "render_callback_featured_item_title_block",
+	]);
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item/children/summary", [
+		"render_callback" => "render_callback_featured_item_summary_block",
+	]);
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item/children/date", [
+		"render_callback" => "render_callback_featured_item_date_block",
+	]);
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item/children/link", [
+		"render_callback" => "render_callback_featured_item_link_block",
+	]);
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/featured-item/children/image", [
+		"render_callback" => "render_callback_featured_item_image_block",
+	]);
+
 	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/filterable-listing", [
 		"render_callback" => "wb_blocks_render_callback_filterable_listing_block",
 	]);
