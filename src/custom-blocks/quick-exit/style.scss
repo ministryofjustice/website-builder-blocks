@@ -1,0 +1,95 @@
+@charset "UTF-8";
+/*********************************************************************************************
+
+Block: Quick Exit Button (Frontend styles)
+
+**********************************************************************************************/
+
+.wbb-quick-exit {
+	max-width: 100%;
+}
+
+.wbb-quick-exit__placeholder {
+	width: 100%;
+}
+
+.wbb-quick-exit__control {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	box-sizing: border-box;
+}
+
+.wbb-quick-exit__control--floating {
+	position: fixed;
+	z-index: 99999;
+}
+
+.wbb-quick-exit__button {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 20px;
+	background-color: var(--colour-error, #c10007);
+	color: var(--colour-page-background, #ffffff);
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	border: 0;
+	border-radius: var(--site-radius, 0px);
+	cursor: pointer;
+
+	&:visited {
+		color: var(--colour-page-background, #ffffff);
+	}
+
+	&:hover {
+		text-decoration: none;
+	}
+
+	&:focus-visible {
+		color: var(--colour-focus-text, #000000);
+		background-color: var(--colour-focus-background, #ffdd00);
+		box-shadow: 0 0 0 0.15em var(--colour-focus-outline, #000000);
+	}
+}
+
+.wbb-quick-exit__label {
+	display: block;
+	font-weight: 700;
+}
+
+.wbb-quick-exit__instructions {
+	display: block;
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: inherit;
+}
+
+.wbb-quick-exit__indicators {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 5px;
+	margin-top: 4px;
+
+	&:not(:has(.is-active)) {
+		display: none;
+	}
+
+	> span {
+		display: block;
+		width: 8px;
+		height: 8px;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		background-color: transparent;
+
+		&.is-active {
+			background-color: currentColor;
+		}
+	}
+}
