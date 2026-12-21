@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wb-blocks/quick-exit",
+	"title": "Quick exit",
+	"description": "Emergency exit of a page by mouse click or shift key presses",
+	"category": "wb-blocks",
+	"keywords": ["exit", "escape"],
+	"textdomain": "wb_blocks",
+	"editorScript": "wb-blocks-editor-script",
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"attributes": {
+		"buttonText": {
+			"type": "string",
+			"default": "Exit this page"
+		},
+		"currentTabUrl": {
+			"type": "string",
+			"default": "https://www.google.co.uk/"
+		},
+		"newTabUrl": {
+			"type": "string",
+			"default": "https://www.bbc.co.uk/weather"
+		},
+		"showKeyboardHelp": {
+			"type": "boolean",
+			"default": false
+		},
+		"floating": {
+			"type": "boolean",
+			"default": true
+		},
+		"pageTopSRInfo": {
+			"type": "string",
+			"default": "This page has a quick exit facility. Press the Shift key three times in quick succession to leave this website."
+		}
+	}
+}

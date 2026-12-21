@@ -145,6 +145,10 @@ function wb_blocks_register_blocks()
 	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/table-of-contents", [
 		"render_callback" => "wb_blocks_render_callback_toc_block",
 	]);
+
+	register_block_type(plugin_dir_path(__FILE__) . "build/custom-blocks/quick-exit", [
+		"render_callback" => "wb_blocks_render_quick_exit",
+	]);
 }
 
 /**
