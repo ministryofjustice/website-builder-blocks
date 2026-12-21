@@ -26,12 +26,17 @@ Block: Quick Exit Button (Frontend styles)
 }
 
 .wbb-quick-exit__button {
+	--quick-exit-padding-y: 12px;
+	--quick-exit-indicator-size: 8px;
+	--quick-exit-help-line-height: 0.9rem;
+
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 	align-items: center;
 	justify-content: center;
-	padding: 12px 20px;
+	padding: var(--quick-exit-padding-y) 20px;
 	background-color: var(--colour-error, #c10007);
 	color: var(--colour-page-background, #ffffff);
 	font-weight: 700;
@@ -54,6 +59,27 @@ Block: Quick Exit Button (Frontend styles)
 		background-color: var(--colour-focus-background, #ffdd00);
 		box-shadow: 0 0 0 0.15em var(--colour-focus-outline, #000000);
 	}
+
+	// Visually replace the help text with the indicators.
+	&:has(.wbb-quick-exit__indicators .is-active) {
+		.wbb-quick-exit__instructions {
+			opacity: 0;
+		}
+	}
+
+	// When help is visually hidden.
+	&:has(.wbb-quick-exit__instructions.wbb\:sr-only) {
+		.wbb-quick-exit__indicators {
+			bottom: 6px;
+		}
+
+		// Move the label upwards when indicators are active.
+		&:has(.wbb-quick-exit__indicators .is-active) {
+			.wbb-quick-exit__label {
+				transform: translateY(-5px);
+			}
+		}
+	}
 }
 
 .wbb-quick-exit__label {
@@ -62,19 +88,24 @@ Block: Quick Exit Button (Frontend styles)
 }
 
 .wbb-quick-exit__instructions {
-	display: block;
 	font-size: 0.75rem;
 	font-weight: 400;
-	line-height: 1.2;
+	line-height: var(--quick-exit-help-line-height);
 	color: inherit;
 }
 
 .wbb-quick-exit__indicators {
+	position: absolute;
+	bottom: calc(
+		var(--quick-exit-padding-y) + (var(--quick-exit-help-line-height) - var(--quick-exit-indicator-size)) / 2
+	);
+	left: 0;
+	right: 0;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	gap: 5px;
-	margin-top: 4px;
+	pointer-events: none;
 
 	&:not(:has(.is-active)) {
 		display: none;
@@ -82,8 +113,9 @@ Block: Quick Exit Button (Frontend styles)
 
 	> span {
 		display: block;
-		width: 8px;
-		height: 8px;
+		box-sizing: border-box;
+		width: var(--quick-exit-indicator-size);
+		height: var(--quick-exit-indicator-size);
 		border: 1px solid currentColor;
 		border-radius: 50%;
 		background-color: transparent;

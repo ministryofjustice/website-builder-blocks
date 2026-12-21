@@ -10,10 +10,9 @@ function wb_blocks_render_quick_exit($attributes)
 	$floating = $attributes["floating"] ?? true;
 	$show_keyboard_help = $attributes["showKeyboardHelp"] ?? false;
 	$page_top_sr_info = trim($attributes["pageTopSRInfo"] ?? "");
-	
+
 	$current_tab_url = esc_url_raw($current_tab_url, ["http", "https"]);
 	$new_tab_url = esc_url_raw($new_tab_url, ["http", "https"]);
-
 
 	if ($page_top_sr_info === "") {
 		$page_top_sr_info = __(
