@@ -17,7 +17,7 @@
 		},
 		"featuredImagePosition": {
 			"type": "string",
-			"default": "top"
+			"default": ""
 		},
 		"featuredImageBorderRadius": {
 			"type": "number"

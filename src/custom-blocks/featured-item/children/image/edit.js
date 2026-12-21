@@ -111,7 +111,7 @@ export default function featuredItemImageEdit({ attributes, setAttributes, conte
 					/>
 
 					<ToggleGroupControl
-						label="Image position"
+						label="Float image"
 						value={featuredImagePosition}
 						onChange={value =>
 							setAttributes({
@@ -121,7 +121,7 @@ export default function featuredItemImageEdit({ attributes, setAttributes, conte
 						isBlock
 						__nextHasNoMarginBottom
 					>
-						<ToggleGroupControlOption value="top" label="Top" />
+						<ToggleGroupControlOption value="" label="None" />
 						<ToggleGroupControlOption value="left" label="Left" />
 						<ToggleGroupControlOption value="right" label="Right" />
 					</ToggleGroupControl>
