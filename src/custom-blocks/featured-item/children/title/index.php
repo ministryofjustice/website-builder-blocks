@@ -15,7 +15,8 @@ function render_callback_featured_item_title_block($attributes, $content, $block
 	if (!$postID || get_post_type($postID) !== $postType || get_post_status($postID) !== "publish") {
 		return "";
 	}
-
+	$heading_level = max(2, min(6, (int) ($attributes["headingLevel"] ?? 2)));
+	$tag_name = "h" . $heading_level;
 	$wrapper_attributes = get_block_wrapper_attributes([
 		"class" => "wbb-featured-item__title",
 	]);
@@ -23,14 +24,14 @@ function render_callback_featured_item_title_block($attributes, $content, $block
 	ob_start();
 	?>
 
-	<div <?php echo $wrapper_attributes; ?>>
+	<<?php echo $tag_name; ?> <?php echo $wrapper_attributes; ?>>
 		<a
 			href="<?php echo esc_url(get_permalink($postID)); ?>"
 			class="wbb-featured-item__headline-link"
 		>
 			<?php echo esc_html(get_the_title($postID)); ?>
 		</a>
-	</div>
+	</<?php echo $tag_name; ?>>
 
 	<?php return ob_get_clean();
 }

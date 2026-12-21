@@ -1,9 +1,9 @@
-import { useBlockProps } from "@wordpress/block-editor";
+import { useBlockProps, BlockControls, HeadingLevelDropdown } from "@wordpress/block-editor";
 import { useSelect } from "@wordpress/data";
 import { store as coreStore } from "@wordpress/core-data";
 import { decodeEntities } from "@wordpress/html-entities";
 
-export default function featuredItemTitleEdit({ context }) {
+export default function featuredItemTitleEdit({ context, attributes, setAttributes }) {
 	const postID = Number(context["wb-blocks/featuredItemID"]);
 	const postType = context["wb-blocks/featuredItemType"];
 
@@ -23,12 +23,28 @@ export default function featuredItemTitleEdit({ context }) {
 	});
 
 	const title = decodeEntities(selectedItem?.title?.rendered ?? "Featured item title");
+	const { headingLevel } = attributes;
+	const TagName = `h${headingLevel}`;
 
 	return (
-		<div {...blockProps}>
-			<a href="#" className="wbb-featured-item__headline-link" onClick={event => event.preventDefault()}>
-				{title}
-			</a>
-		</div>
+		<>
+			<BlockControls group="block">
+				<HeadingLevelDropdown
+					value={headingLevel}
+					onChange={value =>
+						setAttributes({
+							headingLevel: value,
+						})
+					}
+					options={[2, 3, 4, 5, 6]}
+				/>
+			</BlockControls>
+
+			<TagName {...blockProps}>
+				<a href="#" className="wbb-featured-item__headline-link" onClick={event => event.preventDefault()}>
+					{title}
+				</a>
+			</TagName>
+		</>
 	);
 }

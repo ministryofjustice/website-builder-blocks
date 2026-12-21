@@ -22,7 +22,7 @@ function render_callback_featured_item_image_block($attributes, $content, $block
 		return "";
 	}
 
-	$imagePosition = $attributes["featuredImagePosition"] ?? "top";
+	$imagePosition = $attributes["featuredImagePosition"] ?? "";
 
 	$imageBorderRadius = isset($attributes["featuredImageBorderRadius"])
 		? max(0, min(50, (int) $attributes["featuredImageBorderRadius"]))
