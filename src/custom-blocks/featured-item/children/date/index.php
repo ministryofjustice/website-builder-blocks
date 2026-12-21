@@ -22,7 +22,7 @@ function render_callback_featured_item_date_block($attributes, $content, $block)
 	?>
 
 	<p <?php echo $wrapper_attributes; ?>>
-		<span class="govuk-visually-hidden">
+		<span class="wbb:sr-only">
 			<?php esc_html_e("Published on ", "wb_blocks"); ?>
 		</span>
 
